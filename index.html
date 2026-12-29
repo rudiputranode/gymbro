@@ -6,180 +6,10 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>GymBro • Pilih member</title>
   <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&amp;display=swap" rel="stylesheet" />
-  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+  <script src="assets/vendor/qrcode.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
   <style>
     /* ========== CSS ========== */
-    /* QR Code Section */
-    /* Modal QR Code Perbesar */
-    .qr-modal {
-      display: none;
-      position: fixed;
-      z-index: 2000;
-      left: 0;
-      top: 0;
-      width: 100%;
-      height: 100%;
-      background-color: rgba(0, 0, 0, 0.95);
-      backdrop-filter: blur(8px);
-      align-items: center;
-      justify-content: center;
-    }
-
-    .qr-modal-content {
-      position: relative;
-      background-color: var(--card);
-      padding: 24px;
-      border-radius: 24px;
-      border: 1px solid var(--border);
-      max-width: 90%;
-      max-height: 90%;
-      text-align: center;
-      animation: zoomIn 0.3s ease;
-    }
-
-    @keyframes zoomIn {
-      from {
-        transform: scale(0.8);
-        opacity: 0;
-      }
-
-      to {
-        transform: scale(1);
-        opacity: 1;
-      }
-    }
-
-    .qr-modal-close {
-      position: absolute;
-      top: 12px;
-      right: 20px;
-      font-size: 32px;
-      font-weight: bold;
-      color: var(--muted);
-      cursor: pointer;
-      transition: color 0.2s;
-      z-index: 10;
-    }
-
-    .qr-modal-close:hover {
-      color: var(--red);
-    }
-
-    .qr-modal-image-container {
-      padding: 20px;
-      background: white;
-      border-radius: 16px;
-      margin-bottom: 16px;
-    }
-
-    .qr-modal-image-container img {
-      width: 100%;
-      max-width: 300px;
-      height: auto;
-      display: block;
-      margin: 0 auto;
-    }
-
-    .qr-modal-value {
-      font-family: var(--font-body);
-      font-size: 18px;
-      font-weight: 600;
-      color: var(--text);
-      background: var(--bg3);
-      padding: 12px 16px;
-      border-radius: 12px;
-      word-break: break-all;
-      letter-spacing: 1px;
-    }
-
-    .qr-section {
-      background: linear-gradient(135deg, rgba(79, 195, 247, .1), rgba(179, 136, 255, .08));
-      border: 1px solid var(--blue);
-      border-radius: 12px;
-      padding: 16px 24px;
-      margin-bottom: 20px;
-      display: flex;
-      align-items: center;
-      gap: 20px;
-      flex-wrap: wrap;
-    }
-
-    .qr-icon {
-      width: 70px;
-      height: 70px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      border-radius: 16px;
-      background: white;
-      padding: 5px;
-    }
-
-    .qr-icon img {
-      width: 100%;
-      height: 100%;
-      object-fit: contain;
-      border-radius: 12px;
-    }
-
-    .qr-content {
-      flex: 1;
-    }
-
-    .qr-content h4 {
-      font-family: var(--font-cond);
-      font-size: 14px;
-      font-weight: 700;
-      letter-spacing: 2px;
-      color: var(--blue);
-      text-transform: uppercase;
-      margin-bottom: 4px;
-    }
-
-    .qr-value {
-      font-family: var(--font-body);
-      font-size: 18px;
-      font-weight: 600;
-      letter-spacing: 1px;
-      color: var(--text);
-      word-break: break-all;
-    }
-
-    .qr-value small {
-      font-size: 12px;
-      color: var(--muted);
-      font-weight: normal;
-    }
-
-    .qr-button {
-      background: var(--blue);
-      border: none;
-      border-radius: 8px;
-      padding: 8px 20px;
-      font-family: var(--font-cond);
-      font-size: 14px;
-      font-weight: 700;
-      letter-spacing: 1px;
-      color: #000;
-      cursor: pointer;
-      transition: opacity .2s;
-    }
-
-    .qr-button:hover {
-      opacity: .8;
-    }
-
-    @media(max-width:640px) {
-      .qr-section {
-        flex-direction: column;
-        text-align: center;
-      }
-
-      .qr-button {
-        width: 100%;
-      }
-    }
-
     :root {
       --bg: #f8fdfd;
       --bg2: #f0f4fc;
@@ -1248,21 +1078,6 @@
     .identity .avatar { background: white; width: 52px; height: 52px; font-size: 20px; }
     .identity h1 { font-size: 17px; font-weight: 600; overflow-wrap: anywhere; }
     .identity p { font-size: 13px; color: #f4f6ff; }
-    .today { border: 1px solid #ffffffbf; background: linear-gradient(#ffffff9c,white); border-radius: 15px; padding: 14px 16px 8px; color: #20222a; font-size: 14px; }
-    .today strong, .notice strong { font-weight: 600; }
-    .today p { color: var(--muted); font-size: 13px; margin-top: 3px; }
-    .time { gap: 7px; margin-top: 10px; }
-    .time > i:first-child { color: #13a69d; }
-    .time > i:nth-of-type(2) { color: #da5164; }
-    .time > i svg { width: 17px; }
-    .time span { color: #494e56; margin-right: 5px; font-size: 13px; }
-    .time button { margin-left: auto; }
-    .time button svg, .time a svg { width: 27px; height: 27px; }
-    .notice { width: 100%; text-align: left; margin: 34px 0 21px; padding: 17px 15px; gap: 12px; background: #e9eefb; border-radius: 16px; box-shadow: 0 3px 4px #15294c28; color: #5b6375; font-size: 12px; }
-    .notice strong { display: block; color: #181d2a; font-size: 14px; margin-bottom: 3px; }
-    .notice i { border-radius: 8px; width: 60px; height: 60px; flex: none; background: linear-gradient(145deg,#456abb,#203f84); color: white; }
-    .notice svg { transform: rotate(-35deg); width: 43px; height: 43px; }
-    .notice b { font-size: 22px; margin-left: auto; }
     .shortcuts, nav { display: grid; grid-template-columns: repeat(4,1fr); background: white; position: relative; text-align: center; }
     .shortcuts { border: 1px solid var(--border); border-radius: 14px; padding: 20px 3px 26px; row-gap: 16px; }
     .shortcuts > :not(#expand), nav > * { display: flex; flex-direction: column; align-items: center; gap: 8px; color: #545860; font-size: 12px; }
@@ -1331,6 +1146,64 @@
       .tracker-table .input-num { width: 64px; }
       .tracker-table td:last-child { text-align: center; }
       .tracker-table td:last-child::before { content: 'vs minggu lalu'; display: block; font-size: 11px; color: var(--muted); }
+    }
+    /* Entry pass and exercise library */
+    #qr-container, .move, #journal {
+      background: white;
+      border-radius: 16px;
+      border: 1px solid var(--border);
+    }
+    #qr-container { text-align: center; padding: 12px 16px; box-shadow: 0 5px 20px #17356b0b; }
+    .pass-title { display: flex; justify-content: space-between; align-items: center; font-size: 15px; }
+    #retry, .pass-file, #pause, #videoLink { color: var(--accent); font-size: 13px; font-weight: 500; padding: 8px 0; }
+    .pass-file { display: inline-block; cursor: pointer; }
+    #enlarge { width: 100%; display: block; }
+    #enlarge:disabled { display: none; }
+    #pass-image { display: grid; place-items: center; }
+    #pass-image svg, #pass-image img { width: min(100%, 212px); height: auto; max-height: 240px; object-fit: contain; }
+    #pass-image img { width: 100%; }
+    #pass-state, #video-state { color: var(--muted); font-size: 12px; }
+    #enlarge:disabled + #pass-state { padding: 24px 10px; background: var(--bg2); margin: 10px 0 0; border-radius: 10px; }
+    #pass-dialog { width: min(97%, 600px); text-align: center; padding: 12px; }
+    #large-pass svg, #large-pass img { width: min(100%, 68dvh); height: auto; max-height: 68dvh; object-fit: contain; }
+    #large-pass img { width: 100%; }
+    #guides { margin: 24px 0; }
+    #guides h2 { font-size: 18px; font-weight: 600; }
+    #groups { display: flex; flex-wrap: wrap; gap: 7px; margin: 12px 0; }
+    #groups button { color: #355492; background: #e6edfc; font-size: 13px; border-radius: 24px; padding: 9px 15px; }
+    #groups button[aria-pressed=true] { color: white; background: var(--accent); }
+    #moves { display: grid; gap: 10px; }
+    .move { display: flex; align-items: center; padding: 9px; text-align: left; gap: 12px; font-size: 12px; color: var(--muted); }
+    button.ex-name { text-align: left; padding: 6px 0; color: var(--accent); }
+    .move:hover { border-color: var(--accent); }
+    .move img, .tool-icon { width: 84px; height: 56px; border-radius: 10px; }
+    .tool-icon { background: var(--bg2); display: grid; place-items: center; flex: none; }
+    .tool-icon svg { width: 32px; fill: none; stroke: var(--accent); stroke-width: 2; transform: rotate(-32deg); }
+    .move strong { display: block; font-size: 14px; color: var(--text); font-weight: 600; }
+    .move b { margin-left: auto; white-space: nowrap; color: var(--accent); font-size: 12px; }
+    #demo { width: 100%; border-radius: 12px; }
+    #videoModal { width: min(94%, 510px); }
+    #videoModal p { margin: 6px 0 14px; }
+    #videoLink { float: right; }
+    #videoModal .primary { clear: both; }
+    #journal { margin: 28px 0; padding: 14px; }
+    #journal summary { font-weight: 600; cursor: pointer; padding: 6px; font-size: 14px; }
+    #journal .week-nav { background: white; }
+    #journal .summary { margin: 12px 0; }
+    #journal .summary a { padding: 10px 6px; }
+    #journal .summary span { margin-top: 8px; }
+    #journal .tracker-day-section { margin-bottom: 14px; }
+    #journal .tracker-table tr { padding: 10px 5px; gap: 4px; }
+    #journal .stat-card { padding: 10px; }
+    #journal .stats-grid { grid-template-columns: repeat(auto-fit, minmax(min(210px,100%), 1fr)); }
+    #journal .input-stat { max-width: 90px; }
+    #journal .week-nav { flex-wrap: wrap; }
+    #journal .week-nav select { padding: 6px; }
+    @media(max-width:360px) {
+      .topbar .club { padding: 0 9px; font-size: 11px; }
+      .move { gap: 7px; }
+      .move img, .tool-icon { width: 66px; height: 44px; }
+      #journal { padding: 8px; }
     }
   </style>
 </head>
@@ -1428,22 +1301,23 @@
           <span class="avatar" id="initial"></span>
           <div><h1 id="tr-name"></h1><p id="status"></p></div>
         </div>
-        <div class="today">
-          <div>Hari ini &nbsp;<strong id="date"></strong></div>
-          <p id="schedule"></p>
-          <div class="time">
-            <i data-icon="clock"></i><span id="week-label"></span>
-            <i data-icon="lift"></i><span id="total"></span>
-            <button aria-label="Lihat jadwal" onclick="showPage('program')"><i data-icon="calendar"></i></button>
-            <a href="#progress" aria-label="Riwayat progres"><i data-icon="history"></i></a>
-          </div>
-        </div>
+        <section id="qr-container" aria-label="Akses gym">
+          <div class="pass-title"><strong>Barcode masuk gym</strong><button id="retry" onclick="loadPass()">Muat ulang</button></div>
+          <button id="enlarge" aria-label="Perbesar barcode masuk gym" onclick="openPass()" disabled>
+            <span id="pass-image"></span>
+          </button>
+          <p id="pass-state" tabindex="-1" role="status">Memuat QR member…</p>
+          <button type="button" class="pass-file" onclick="byId('pass-file').click()">Pilih gambar barcode dari HP</button>
+          <input id="pass-file" type="file" accept="image/jpeg,image/png,image/webp" hidden>
+        </section>
       </header>
-      <button class="notice" onclick="showPage('program')">
-        <i data-icon="lift"></i><span><strong>Program Upper / Lower</strong>4 hari latihan per minggu · 12 minggu</span><b>›</b>
-      </button>
+      <section id="guides">
+        <h2>Panduan latihan</h2>
+        <div id="groups" aria-label="Kelompok otot"></div>
+        <div id="moves"></div>
+      </section>
       <div class="shortcuts" id="menu">
-        <a href="#tracker-days"><i data-icon="lift"></i>Latihan</a>
+        <a href="#tracker-days"><i data-icon="lift"></i>Catatan</a>
         <a href="#stats"><i data-icon="body"></i>Data tubuh</a>
         <button onclick="openWaterLogModal()"><i data-icon="drop"></i>Minum</button>
         <a href="#nutrition"><i data-icon="food"></i>Nutrisi</a>
@@ -1453,17 +1327,19 @@
         <a href="./index.html"><i data-icon="people"></i>Member</a>
         <button onclick="addMember()"><i data-icon="add"></i>Tambah</button>
       </div>
+      <nav>
+        <a href="#overview"><i data-icon="home"></i>Home</a>
+        <a href="#guides"><i data-icon="lift"></i>Latihan</a>
+        <button class="fab" aria-label="Tampilkan barcode gym" onclick="openPass()"><i data-icon="qr"></i></button>
+        <button onclick="showPage('program')"><i data-icon="calendar"></i>Program</button>
+        <a href="./index.html"><i data-icon="body"></i>Member</a>
+      </nav>
+      <details id="journal">
+        <summary>Catatan latihan &amp; progres</summary>
       <div class="summary">
         <a href="#tracker-days">Latihan minggu ini ›<span><progress id="days-bar" max="4"></progress><small id="days-count"></small></span></a>
         <a href="#progress">Total sesi ›<span><progress id="all-bar" max="48"></progress><small id="all-count"></small></span></a>
       </div>
-      <nav>
-        <a href="#overview"><i data-icon="home"></i>Home</a>
-        <a href="#menu" onclick="expandMenu(true)"><i data-icon="menu"></i>Menu</a>
-        <a href="#tracker-days" class="fab" aria-label="Catat latihan"><i data-icon="alarm"></i></a>
-        <button onclick="showPage('program')"><i data-icon="calendar"></i>Program</button>
-        <a href="./index.html"><i data-icon="body"></i>Member</a>
-      </nav>
       <div class="week-nav">
         <label for="week-select">Periode</label>
         <select id="week-select" onchange="onWeekChange()">
@@ -1489,6 +1365,7 @@
           <button class="chart-tab" onclick="switchChart('waist',this)">Lingkar Pinggang</button>
           <button class="chart-tab" onclick="switchChart('lift',this)">Angkatan Utama</button>
         </div>
+        <p id="chart-status" role="status"></p>
         <canvas id="progress-chart" height="90"></canvas>
       </div>
       <div class="stats-grid" id="stats">
@@ -1514,9 +1391,7 @@
         </div>
       </div>
       <div id="tracker-days"></div>
-      <div id="qr-container" class="qr-section-placeholder">
-        <!-- QR code akan muncul di sini -->
-      </div>
+      </details>
       <div class="nutrition-banner" id="nutrition">
         <div class="nutrition-icon">🍽️</div>
         <div class="nutrition-content" style="flex: 1;">
@@ -1555,18 +1430,23 @@
     </div>
   </div>
 
-  <!-- Modal Popup Video -->
-  <div id="videoModal" class="modal">
-    <div class="modal-content">
-      <div class="modal-header">
-        <h3 id="modalExerciseTitle">Exercise Name</h3>
-        <span class="close-modal">&times;</span>
-      </div>
-      <div id="videoContainer" class="video-container">
-        <div class="loading-video">🎬 Loading video...</div>
-      </div>
+  <dialog id="pass-dialog" aria-labelledby="pass-owner">
+    <h2 id="pass-owner"></h2>
+    <div id="large-pass"></div>
+    <button class="primary" onclick="this.closest('dialog').close()">Tutup barcode</button>
+  </dialog>
+  <dialog id="videoModal" aria-labelledby="modalExerciseTitle">
+    <h2 id="modalExerciseTitle"></h2>
+    <p id="tool"></p>
+    <img id="demo" alt="" hidden>
+    <div>
+      <a id="videoLink" target="_blank" rel="noreferrer" hidden>Video latihan ↗</a>
+      <button id="pause" onclick="toggleDemo()" hidden>Hentikan GIF</button>
     </div>
-  </div>
+    <p id="instructions"></p>
+    <p id="video-state" role="status"></p>
+    <button class="primary" onclick="this.closest('dialog').close()">Tutup panduan</button>
+  </dialog>
 
   <!-- Modal Water Log -->
   <div id="waterLogModal" class="modal">
@@ -1712,7 +1592,7 @@
     let currentChartType = 'bb';
     const weekCache = {};
     let videoUrlsCache = {};
-    let bodyStatsCache = {};
+
 
     // Water log filter variables
     let currentWaterLogStartDate = null;
@@ -1782,7 +1662,13 @@
         const callbackName = `vid_${Date.now()}_${Math.random().toString(36).substring(2, 10)}`;
         const script = document.createElement('script');
 
+        const timeout = setTimeout(() => {
+          delete window[callbackName];
+          script.remove();
+          reject(new Error('Timeout'));
+        }, 10000);
         window[callbackName] = (data) => {
+          clearTimeout(timeout);
           delete window[callbackName];
           document.body.removeChild(script);
 
@@ -1801,6 +1687,7 @@
 
         script.src = `${APPS_SCRIPT_URL}?action=getVideoUrls&callback=${callbackName}`;
         script.onerror = () => {
+          clearTimeout(timeout);
           delete window[callbackName];
           document.body.removeChild(script);
           reject(new Error('Network error when fetching video URLs'));
@@ -1811,9 +1698,7 @@
     }
 
     async function fetchBodyStats() {
-      if (Object.keys(bodyStatsCache).length > 0) {
-        return bodyStatsCache;
-      }
+
 
       console.log('📊 Fetching body stats from sheet...');
 
@@ -1821,18 +1706,18 @@
         const callbackName = `stats_${Date.now()}_${Math.random().toString(36).substring(2, 10)}`;
         const script = document.createElement('script');
 
+        const timeout = setTimeout(() => {
+          delete window[callbackName];
+          script.remove();
+          reject(new Error('Timeout'));
+        }, 10000);
         window[callbackName] = (data) => {
+          clearTimeout(timeout);
           delete window[callbackName];
           document.body.removeChild(script);
 
           if (data && !data.error) {
-            if (data.data) {
-              bodyStatsCache = data.data;
-            } else {
-              bodyStatsCache = data;
-            }
-            console.log('✅ Body stats loaded:', bodyStatsCache);
-            resolve(bodyStatsCache);
+            resolve(data.data || data);
           } else {
             reject(new Error(data?.error || 'Gagal fetch body stats'));
           }
@@ -1840,6 +1725,7 @@
 
         script.src = `${APPS_SCRIPT_URL}?action=getBodyStats&callback=${callbackName}`;
         script.onerror = () => {
+          clearTimeout(timeout);
           delete window[callbackName];
           document.body.removeChild(script);
           reject(new Error('Network error when fetching body stats'));
@@ -1852,95 +1738,80 @@
     // ============================================================
     // QR CODE FUNCTIONS
     // ============================================================
-    function generateQRCode(text, size = 200) {
-      const encodedText = encodeURIComponent(text);
-      return `https://quickchart.io/qr?text=${encodedText}&size=${size}&margin=2`;
+    // The gym issues the pass. Only display an existing value or a member-selected image.
+    function passState(message, content = null) {
+      const previous = byId('pass-image').querySelector('img');
+      if (previous) URL.revokeObjectURL(previous.src);
+      byId('pass-state').textContent = message;
+      byId('pass-image').replaceChildren(...(content ? [content] : []));
+      byId('enlarge').disabled = !content;
     }
 
-    function showQrModal(qrImageUrl, value) {
-      let qrModal = document.getElementById('qrModal');
-      if (!qrModal) {
-        qrModal = document.createElement('div');
-        qrModal.id = 'qrModal';
-        qrModal.className = 'qr-modal';
-        qrModal.innerHTML = `
-          <div class="qr-modal-content">
-            <span class="qr-modal-close">&times;</span>
-            <div class="qr-modal-image-container">
-              <img id="qrModalImage" src="" alt="QR Code">
-            </div>
-            <div class="qr-modal-value" id="qrModalValue"></div>
-          </div>
-        `;
-        document.body.appendChild(qrModal);
-
-        qrModal.querySelector('.qr-modal-close').addEventListener('click', () => {
-          qrModal.style.display = 'none';
-        });
-
-        qrModal.addEventListener('click', (e) => {
-          if (e.target === qrModal) {
-            qrModal.style.display = 'none';
-          }
-        });
+    let passRequest = 0;
+    async function loadPass() {
+      const request = ++passRequest;
+      byId('retry').hidden = !!localProfile;
+      if (localProfile) {
+        passState('Pilih gambar barcode resmi dari gym untuk sesi ini.');
+        return;
       }
-
-      const modalImg = document.getElementById('qrModalImage');
-      const modalValue = document.getElementById('qrModalValue');
-
-      if (modalImg) modalImg.src = qrImageUrl;
-      if (modalValue) modalValue.textContent = value;
-
-      qrModal.style.display = 'flex';
-    }
-
-    function displayQrCode(user) {
-      const qrContainer = document.getElementById('qr-container');
-      if (!qrContainer) return;
-
-      console.log(`📱 Display QR for user: "${user}"`);
-
-      let userValue = bodyStatsCache[user];
-
-      if (!userValue) {
-        const userLower = user.toLowerCase();
-        for (const [key, value] of Object.entries(bodyStatsCache)) {
-          if (key.toLowerCase() === userLower) {
-            userValue = value;
-            break;
-          }
+      passState('Memuat QR member…');
+      byId('retry').disabled = true;
+      try {
+        const records = await fetchBodyStats();
+        if (request !== passRequest) return;
+        const match = Object.entries(records).find(([key]) =>
+          key.trim().toLowerCase() === currentUser.toLowerCase());
+        const value = match?.[1];
+        if (!['string', 'number'].includes(typeof value) || !String(value).trim()) {
+          passState('QR belum tersedia. Gunakan barcode resmi dari gym.');
+          return;
         }
+        qrcode.stringToBytes = qrcode.stringToBytesFuncs['UTF-8'];
+        const qr = qrcode(0, 'M');
+        qr.addData(String(value));
+        qr.make();
+        const svg = new DOMParser().parseFromString(qr.createSvgTag(6, 24), 'image/svg+xml').documentElement;
+        if (svg.localName !== 'svg') throw new Error('QR');
+        svg.setAttribute('shape-rendering', 'crispEdges');
+        passState('Ketuk QR untuk memperbesar', svg);
+      } catch {
+        if (request === passRequest) passState('QR gagal dimuat. Coba lagi atau pilih gambar barcode.');
+      } finally {
+        byId('retry').disabled = false;
       }
+    }
 
-      if (userValue && userValue !== '') {
-        const qrCodeUrl = generateQRCode(userValue);
-        const qrCodeUrlLarge = generateQRCode(userValue, 400);
-
-        qrContainer.innerHTML = `
-          <div class="qr-section">
-            <div class="qr-icon" onclick="showQrModal('${qrCodeUrlLarge}', '${userValue}')" style="cursor:pointer;">
-              <img src="${qrCodeUrl}" alt="QR Code" style="width:60px; height:60px; border-radius:12px;">
-            </div>
-            <div class="qr-content">
-              <h4>QR / LINK PERSONAL</h4>
-              <div class="qr-value">
-                <strong>${userValue}</strong>
-                <small>(Klik QR untuk perbesar)</small>
-              </div>
-            </div>
-          </div>
-        `;
-      } else {
-        qrContainer.innerHTML = `
-          <div class="qr-section" style="border-color:var(--muted); opacity:0.7;">
-            <div class="qr-icon">🔗</div>
-            <div class="qr-content">
-              <h4>QR / LINK PERSONAL</h4>
-              <div class="qr-value">Belum ada data untuk user ${user}</div>
-            </div>
-          </div>
-        `;
+    byId('pass-dialog').onclose = () => byId('large-pass').replaceChildren();
+    byId('pass-file').onchange = async event => {
+      const file = event.target.files[0];
+      if (!file) return;
+      event.target.value = '';
+      const photo = new Image();
+      photo.alt = 'Barcode gym';
+      const url = URL.createObjectURL(file);
+      try {
+        if (!['image/jpeg','image/png','image/webp'].includes(file.type)) throw new Error();
+        photo.src = url;
+        await photo.decode();
+        passRequest++;
+        passState('Gambar sementara • Ketuk untuk memperbesar', photo);
+      } catch {
+        URL.revokeObjectURL(url);
+        showToast('Gambar tidak bisa dibuka. Pilih JPG, PNG atau WebP.', 'error');
       }
+    };
+
+    function openPass() {
+      const image = byId('pass-image').firstElementChild;
+      if (!image) {
+        byId('qr-container').scrollIntoView();
+        byId('pass-state').focus();
+        return;
+      }
+      byId('pass-owner').textContent = profile.name;
+      byId('large-pass').replaceChildren(image.cloneNode(true));
+      byId('pass-dialog').showModal();
     }
 
     // ============================================================
@@ -2435,65 +2306,95 @@
     // ============================================================
     // FUNGSI VIDEO MODAL
     // ============================================================
-    function getYouTubeEmbedUrl(url) {
-      if (!url) return null;
-      const urlStr = url.toString().trim();
-      let videoId = null;
+    // Each entry references the existing program by day and exercise index.
+    const guideGroups = {
+      Back: [[2,1,'Lat pulldown machine','pulldown'], [2,2,'Low pulley','row'], [2,0,'Barbell / dumbbell']],
+      Legs: [[1,3,'Leg extension machine','extension'], [3,4,'Seated leg curl machine','legcurl'],
+        [1,1,'Leg press machine'], [1,0,'Squat rack'], [1,2,'Dumbbell'], [1,4,'Lying leg curl machine'],
+        [1,5,'Calf raise machine'], [3,0,'Barbell'], [3,1,'Bench & dumbbell'], [3,2,'Bench & barbell'],
+        [3,3,'Barbell'], [3,5,'Seated calf machine']],
+      Chest: [[0,2,'Pec deck machine','fly'], [0,0,'Barbell & bench'], [0,1,'Incline bench & dumbbell']],
+      Shoulders: [[0,3,'Dumbbell & bench','press'], [0,4,'Dumbbell','raise'], [2,3,'Cable & rope']],
+      Arms: [[2,4,'Dumbbell','curl'], [2,5,'Dumbbell'], [0,5,'High pulley'], [0,6,'Dumbbell']],
+      Core: [[2,6,'High pulley & bench','crunch'], [1,6,'Matras'], [3,6,'Pull-up bar']]
+    };
+    const guides = Object.fromEntries(Object.values(guideGroups).flat().map(([d,e,tool,gif]) => {
+      const exercise = DAYS[d].exercises[e];
+      return [exercise.name, { ...exercise, tool, gif }];
+    }));
 
-      const patterns = [
-        /(?:youtube\.com\/watch\?v=|youtu\.be\/|youtube\.com\/embed\/|youtube\.com\/v\/)([a-zA-Z0-9_-]{11})/,
-        /youtube\.com\/shorts\/([a-zA-Z0-9_-]{11})/,
-        /youtube\.com\/live\/([a-zA-Z0-9_-]{11})/
-      ];
-
-      for (const pattern of patterns) {
-        const match = urlStr.match(pattern);
-        if (match) {
-          videoId = match[1];
-          break;
-        }
+    function selectGroup(group) {
+      for (const button of byId('groups').children) {
+        button.setAttribute('aria-pressed', String(button.textContent === group));
       }
-
-      if (videoId) {
-        return `https://www.youtube.com/embed/${videoId}?autoplay=1&rel=0&modestbranding=1&enablejsapi=1`;
-      }
-
-      return null;
-    }
-
-    function showVideoModal(exerciseName, videoUrl) {
-      window.open(videoUrl, '_blank');
-      showToast(`Membuka video ${exerciseName} di tab baru`, 'info');
-    }
-
-    function closeVideoModal() {
-      const modal = document.getElementById('videoModal');
-      const videoContainer = document.getElementById('videoContainer');
-      if (modal) modal.style.display = 'none';
-      if (videoContainer) {
-        videoContainer.innerHTML = '<div class="loading-video">🎬 Loading video...</div>';
+      byId('moves').replaceChildren();
+      for (const [d,e] of guideGroups[group]) {
+        const move = guides[DAYS[d].exercises[e].name];
+        const button = document.createElement('button');
+        button.className = 'move';
+        const preview = move.gif
+          ? `<img src="assets/guides/${move.gif}.webp" alt="">`
+          : '<span class="tool-icon"><svg viewBox="0 0 24 24"><path d="' + paths.lift + '"/></svg></span>';
+        button.innerHTML = `${preview}<span><strong>${move.name}</strong>${move.tool}</span><b>${move.gif ? '▶ GIF' : 'Detail ›'}</b>`;
+        button.onclick = () => showGuide(move.name);
+        byId('moves').append(button);
       }
     }
 
-    document.querySelector('.close-modal')?.addEventListener('click', closeVideoModal);
-    window.addEventListener('click', (event) => {
-      const modal = document.getElementById('videoModal');
-      if (event.target === modal) closeVideoModal();
-    });
-
-    async function handleExerciseClick(event) {
-      const exerciseName = event.currentTarget.getAttribute('data-exercise');
-      await fetchVideoUrls();
-      const videoUrl = videoUrlsCache[exerciseName];
-      if (videoUrl) {
-        showVideoModal(exerciseName, videoUrl);
-      } else {
-        showToast(`Video untuk "${exerciseName}" belum tersedia`, 'error');
+    function buildGuides() {
+      for (const group of Object.keys(guideGroups)) {
+        const button = document.createElement('button');
+        button.textContent = group;
+        button.onclick = () => selectGroup(group);
+        byId('groups').append(button);
       }
+      selectGroup('Back');
+    }
+
+    function toggleDemo() {
+      const paused = byId('pause').textContent === 'Putar GIF';
+      byId('demo').src = 'assets/guides/' + byId('demo').dataset.move + (paused ? '.gif' : '.webp');
+      byId('pause').textContent = paused ? 'Hentikan GIF' : 'Putar GIF';
+    }
+
+    async function showGuide(name) {
+      const move = guides[name];
+      const dialog = byId('videoModal');
+      byId('modalExerciseTitle').textContent = name;
+      byId('tool').textContent = move.muscle + ' • ' + move.tool;
+      byId('instructions').textContent = move.desc;
+      byId('demo').hidden = byId('pause').hidden = !move.gif;
+      if (move.gif) {
+        byId('demo').dataset.move = move.gif;
+        byId('demo').alt = 'Gerakan ' + name;
+        byId('pause').textContent = matchMedia('(prefers-reduced-motion: reduce)').matches ? 'Hentikan GIF' : 'Putar GIF';
+        toggleDemo();
+      }
+      const link = byId('videoLink');
+      link.hidden = true;
+      byId('video-state').textContent = move.gif ? '' : 'Mencari video latihan…';
+      dialog.showModal();
+      try {
+        const videos = await fetchVideoUrls();
+        if (!dialog.open || byId('modalExerciseTitle').textContent !== name) return;
+        const url = new URL(videos[name]);
+        if (url.protocol !== 'https:') throw new Error();
+        link.href = url.href;
+        link.hidden = false;
+        byId('video-state').textContent = '';
+      } catch {
+        if (!move.gif && byId('modalExerciseTitle').textContent === name)
+          byId('video-state').textContent = 'Video belum tersedia untuk gerakan ini.';
+      }
+    }
+
+    byId('videoModal').onclose = () => byId('demo').removeAttribute('src');
+    function handleExerciseClick(event) {
+      showGuide(event.currentTarget.dataset.exercise);
     }
 
     // ============================================================
-    // FUNGSI BANTUAN
+    // RENDER FUNCTIONS
     // ============================================================
     function showToast(message, type = 'success') {
       const toast = document.createElement('div');
@@ -2501,10 +2402,10 @@
       toast.textContent = message;
       if (type === 'success') {
         toast.style.background = 'var(--green)';
-        toast.style.color = '#000';
+        toast.style.color = '#fff';
       } else if (type === 'warning') {
         toast.style.background = 'var(--orange)';
-        toast.style.color = '#000';
+        toast.style.color = '#fff';
       } else {
         toast.style.background = 'var(--red)';
         toast.style.color = '#fff';
@@ -2513,9 +2414,6 @@
       setTimeout(() => toast.remove(), 3000);
     }
 
-    // ============================================================
-    // RENDER FUNCTIONS
-    // ============================================================
     function buildProgram() {
       const container = document.getElementById('day-panels');
       container.innerHTML = '';
@@ -2526,7 +2424,7 @@
         let rows = day.exercises.map((ex, ei) => `
           <tr class="exercise-row">
             <td><span class="ex-num">${String(ei + 1).padStart(2, '0')}</span></td>
-            <td><div class="ex-name">${ex.name}</div><div class="ex-desc">${ex.desc}</div></td>
+            <td><button class="ex-name" data-exercise="${ex.name}">${ex.name} ›</button><div class="ex-desc">${ex.desc}</div></td>
             <td><div class="ex-sets">${ex.sets}</div></td>
             <td><div class="ex-reps">${ex.reps}</div></td>
             <td><span class="ex-muscle ${MUSCLE_COLOR[ex.muscle] || ''}">${ex.muscle}</span></td>
@@ -2541,6 +2439,9 @@
             <thead><tr><th style="width:44px">#</th><th>Gerakan</th><th style="width:60px;text-align:center">Set</th><th style="width:90px;text-align:center">Rep</th><th style="width:140px;text-align:center">Otot</th></tr></thead>
             <tbody>${rows}</tbody>
           </table>`;
+        panel.querySelectorAll('.ex-name').forEach(button => {
+          button.addEventListener('click', handleExerciseClick);
+        });
         container.appendChild(panel);
       });
     }
@@ -2958,13 +2859,14 @@
       home: 'M3 11l9-8 9 8v9H3zM9 17h6',
       chart: 'M3 3v18h18M7 15l5-6 4 3 5-7',
       menu: 'M4 5h16M4 12h16M4 19h16',
+      qr: 'M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h3v3h4m-7 0v4h3m4-7v-1m0 8h-1',
       alarm: 'M12 5a8 8 0 1 0 .01 0M12 8v5l-3 2M2 7Q1 1 7 3m10 0q6-2 5 4M6 19l-2 3m14-3 2 3'
     };
     document.querySelectorAll('[data-icon]').forEach(el => {
       el.innerHTML = `<svg aria-hidden="true" viewBox="0 0 24 24"><path d="${paths[el.dataset.icon]}"/></svg>`;
     });
 
-    const byId = id => document.getElementById(id);
+    function byId(id) { return document.getElementById(id); }
     const rosterKey = 'gymbro.members.v1';
     const original = ['Sinung', 'Awal', 'Rudi'].map(id => ({ id, name: id }));
     const readMembers = () => JSON.parse(localStorage.getItem(rosterKey) || '[]');
@@ -3035,8 +2937,7 @@
         total += count;
         if (w === selected) days = count;
       }
-      byId('week-label').textContent = 'Minggu ' + selected;
-      byId('total').textContent = total + ' sesi';
+
       byId('days-bar').value = days;
       byId('days-count').textContent = days + '/4';
       byId('all-bar').value = total;
@@ -3046,9 +2947,10 @@
     function buildChart() {
       if (!byId('progress-chart')) return;
       if (!window.Chart) {
-        document.getElementById('progress-chart').replaceWith('Grafik tidak tersedia. Periksa koneksi internet.');
+        byId('chart-status').textContent = 'Menunggu grafik. Periksa koneksi internet.';
         return;
       }
+      byId('chart-status').textContent = '';
       const ctx = document.getElementById('progress-chart');
       if (progressChart) progressChart.destroy();
       const labels = Array.from({ length: 12 }, (_, i) => `W${i + 1}`);
@@ -3237,35 +3139,48 @@
       buildChart();
     }
 
-    async function openTracker() {
+    function openTracker() {
       currentUser = profile.id;
       currentAccent = 'var(--blue)';
       document.title = profile.name + ' • GymBro';
       byId('initial').textContent = initials(profile.name);
       byId('tr-name').textContent = profile.name;
       byId('status').textContent = localProfile ? 'Member • Hanya di browser ini' : 'Member • Upper / Lower';
-      const now = new Date();
-      byId('date').textContent = now.toLocaleDateString('id-ID', {
-        weekday: 'long', day: 'numeric', month: 'short', year: 'numeric'
-      });
-      byId('schedule').textContent = 'Jadwal: ' + ['Istirahat', 'Upper A', 'Lower A', 'Istirahat', 'Upper B', 'Lower B', 'Kardio'][now.getDay()];
       showPage('tracker');
       byId('week-select').value = '1';
       renderSummary();
       if (localProfile) {
         byId('nutrition').querySelectorAll('button, input, p').forEach(el => el.remove());
         byId('nutrition').querySelector('h4').textContent = 'Nutrisi harian';
-        byId('qr-container').remove();
-      } else {
-        fetchBodyStats().then(() => displayQrCode(currentUser));
       }
-      await onWeekChange();
-      fetchVideoUrls();
-      if (!localProfile) {
-        await prefetchAllWeeksBatch(currentUser);
-        renderSummary();
-        buildChart();
+      buildGuides();
+      loadPass();
+      const journal = byId('journal');
+      let loaded = false;
+      journal.addEventListener('toggle', async () => {
+        if (!journal.open || loaded) return;
+        loaded = true;
+        await onWeekChange();
+        if (!localProfile) {
+          await prefetchAllWeeksBatch(currentUser);
+          renderSummary();
+          buildChart();
+        }
+      });
+      journal.addEventListener('toggle', () => {
+        if (!journal.open && ['#tracker-days', '#stats', '#progress'].includes(location.hash)) {
+          history.replaceState(null, '', location.pathname + location.search);
+          updateNavigation();
+        }
+      });
+      function revealLog() {
+        if (['#tracker-days', '#stats', '#progress'].includes(location.hash)) {
+          journal.open = true;
+          requestAnimationFrame(() => byId(location.hash.slice(1)).scrollIntoView());
+        }
       }
+      window.addEventListener('hashchange', revealLog);
+      revealLog();
     }
 
     function updateNavigation() {
@@ -3275,6 +3190,9 @@
       });
     }
     window.addEventListener('hashchange', updateNavigation);
+    window.addEventListener('load', () => {
+      if (byId('journal').open && !progressChart) buildChart();
+    });
     updateNavigation();
     buildProgram();
     if (profile) openTracker();
