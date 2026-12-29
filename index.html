@@ -4,10 +4,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>GymBro — Sinung · Awal · Rudi</title>
-  <link
-    href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow:wght@400;500;600;700&family=Barlow+Condensed:wght@600;700;800&display=swap"
-    rel="stylesheet" />
+  <title>GymBro • Pilih member</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&amp;display=swap" rel="stylesheet" />
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
   <style>
     /* ========== CSS ========== */
@@ -183,22 +181,24 @@
     }
 
     :root {
-      --bg: #0a0a0f;
-      --bg2: #111118;
-      --bg3: #1a1a25;
-      --card: #16161f;
-      --border: #2a2a3a;
-      --red: #ff2d55;
-      --orange: #ff6b00;
-      --gold: #f5c842;
-      --green: #00e676;
-      --blue: #4fc3f7;
-      --purple: #b388ff;
-      --text: #f0f0f0;
-      --muted: #888;
-      --font-display: 'Bebas Neue', sans-serif;
-      --font-body: 'Barlow', sans-serif;
-      --font-cond: 'Barlow Condensed', sans-serif;
+      --bg: #f8fdfd;
+      --bg2: #f0f4fc;
+      --bg3: #e9effb;
+      --card: white;
+      --border: #dce1ea;
+      --accent: #385fb5;
+      --red: #b72e53;
+      --orange: #b55618;
+      --gold: #925410;
+      --green: #08776e;
+      --blue: #385fb5;
+      --purple: #7454ac;
+      --text: #15244a;
+      --muted: #626976;
+      --font-body: 'Poppins', Arial, sans-serif;
+      --font-cond: var(--font-body);
+      --font-display: var(--font-body);
+      scroll-padding-top: 90px;
     }
 
     * {
@@ -213,70 +213,6 @@
       font-family: var(--font-body);
       min-height: 100vh;
       overflow-x: hidden;
-    }
-
-    body::before {
-      content: '';
-      position: fixed;
-      inset: 0;
-      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
-      pointer-events: none;
-      z-index: 0;
-    }
-
-    nav {
-      position: sticky;
-      top: 0;
-      z-index: 100;
-      background: rgba(10, 10, 15, 0.92);
-      backdrop-filter: blur(12px);
-      border-bottom: 1px solid var(--border);
-      display: flex;
-      align-items: center;
-      gap: 16px;
-      padding: 0 24px;
-      height: 56px;
-    }
-
-    .nav-logo {
-      font-family: var(--font-display);
-      font-size: 28px;
-      letter-spacing: 2px;
-      background: linear-gradient(135deg, var(--red), var(--orange));
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      cursor: pointer;
-    }
-
-    .nav-tabs {
-      display: flex;
-      gap: 4px;
-      margin-left: auto;
-    }
-
-    .nav-tab {
-      font-family: var(--font-cond);
-      font-size: 14px;
-      font-weight: 700;
-      letter-spacing: 1px;
-      padding: 6px 14px;
-      border-radius: 6px;
-      border: none;
-      background: transparent;
-      color: var(--muted);
-      cursor: pointer;
-      text-transform: uppercase;
-      transition: all .2s;
-    }
-
-    .nav-tab:hover {
-      color: var(--text);
-      background: var(--bg3);
-    }
-
-    .nav-tab.active {
-      color: #fff;
-      background: var(--red);
     }
 
     .page {
@@ -338,9 +274,7 @@
       font-family: var(--font-display);
       font-size: 24px;
       letter-spacing: 2px;
-      background: linear-gradient(135deg, var(--red), var(--orange));
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
+      color: var(--accent);
     }
 
     .close-modal {
@@ -465,197 +399,6 @@
       text-decoration: underline;
     }
 
-    .home-hero {
-      padding: 80px 24px 48px;
-      text-align: center;
-      position: relative;
-    }
-
-    .home-hero::after {
-      content: '';
-      position: absolute;
-      bottom: 0;
-      left: 50%;
-      transform: translateX(-50%);
-      width: 600px;
-      height: 1px;
-      background: linear-gradient(90deg, transparent, var(--red), var(--orange), transparent);
-    }
-
-    .hero-eyebrow {
-      font-family: var(--font-cond);
-      font-size: 13px;
-      font-weight: 700;
-      letter-spacing: 4px;
-      color: var(--red);
-      text-transform: uppercase;
-      margin-bottom: 16px;
-    }
-
-    .hero-title {
-      font-family: var(--font-display);
-      font-size: clamp(64px, 10vw, 120px);
-      line-height: 0.9;
-      letter-spacing: 4px;
-      margin-bottom: 24px;
-      background: linear-gradient(135deg, #fff 40%, var(--orange));
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-    }
-
-    .hero-sub {
-      font-size: 16px;
-      color: var(--muted);
-      max-width: 480px;
-      margin: 0 auto 48px;
-      line-height: 1.7;
-    }
-
-    .hero-badges {
-      display: flex;
-      gap: 12px;
-      justify-content: center;
-      flex-wrap: wrap;
-      margin-bottom: 64px;
-    }
-
-    .badge {
-      font-family: var(--font-cond);
-      font-size: 13px;
-      font-weight: 700;
-      letter-spacing: 1px;
-      padding: 6px 16px;
-      border-radius: 20px;
-      border: 1px solid;
-      text-transform: uppercase;
-    }
-
-    .badge-red {
-      border-color: var(--red);
-      color: var(--red);
-      background: rgba(255, 45, 85, .08);
-    }
-
-    .badge-gold {
-      border-color: var(--gold);
-      color: var(--gold);
-      background: rgba(245, 200, 66, .08);
-    }
-
-    .badge-green {
-      border-color: var(--green);
-      color: var(--green);
-      background: rgba(0, 230, 118, .08);
-    }
-
-    .user-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-      gap: 20px;
-      max-width: 960px;
-      margin: 0 auto;
-      padding: 0 24px 80px;
-    }
-
-    .user-card {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 32px 28px;
-      cursor: pointer;
-      transition: all .25s;
-      position: relative;
-      overflow: hidden;
-    }
-
-    .user-card::before {
-      content: '';
-      position: absolute;
-      top: 0;
-      left: 0;
-      right: 0;
-      height: 3px;
-      background: var(--accent);
-    }
-
-    .user-card:hover {
-      transform: translateY(-4px);
-      border-color: var(--accent);
-    }
-
-    .user-avatar {
-      width: 72px;
-      height: 72px;
-      border-radius: 50%;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 32px;
-      margin-bottom: 20px;
-      background: var(--avatar-bg);
-      transition: transform .25s;
-      border: 2px solid var(--accent);
-    }
-
-    .user-name {
-      font-family: var(--font-display);
-      font-size: 36px;
-      letter-spacing: 2px;
-      color: #fff;
-      margin-bottom: 4px;
-    }
-
-    .user-role {
-      font-size: 13px;
-      color: var(--muted);
-      margin-bottom: 24px;
-    }
-
-    .user-stats {
-      display: flex;
-      gap: 20px;
-    }
-
-    .user-stat {
-      text-align: center;
-    }
-
-    .user-stat-val {
-      font-family: var(--font-cond);
-      font-size: 22px;
-      font-weight: 800;
-      color: var(--accent);
-      display: block;
-    }
-
-    .user-stat-lbl {
-      font-size: 11px;
-      color: var(--muted);
-      text-transform: uppercase;
-      letter-spacing: 1px;
-    }
-
-    .user-cta {
-      margin-top: 24px;
-      width: 100%;
-      padding: 10px;
-      background: var(--accent);
-      border: none;
-      border-radius: 8px;
-      font-family: var(--font-cond);
-      font-size: 15px;
-      font-weight: 700;
-      letter-spacing: 1px;
-      color: #000;
-      text-transform: uppercase;
-      cursor: pointer;
-      transition: opacity .2s;
-    }
-
-    .user-cta:hover {
-      opacity: .85;
-    }
-
     .program-wrap {
       max-width: 1000px;
       margin: 0 auto;
@@ -731,9 +474,7 @@
       font-family: var(--font-display);
       font-size: 56px;
       line-height: 1;
-      background: linear-gradient(135deg, var(--red), var(--orange));
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
+      color: var(--accent);
     }
 
     .day-info h3 {
@@ -803,7 +544,7 @@
 
     .ex-name {
       font-weight: 600;
-      color: #fff;
+      color: var(--text);
     }
 
     .ex-desc {
@@ -900,63 +641,6 @@
       padding: 32px 24px;
     }
 
-    .tracker-header {
-      display: flex;
-      align-items: center;
-      gap: 20px;
-      margin-bottom: 32px;
-      padding-bottom: 24px;
-      border-bottom: 1px solid var(--border);
-    }
-
-    .tracker-avatar {
-      width: 64px;
-      height: 64px;
-      border-radius: 50%;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 28px;
-      border: 2px solid var(--accent);
-      background: var(--avatar-bg);
-      flex-shrink: 0;
-    }
-
-    .tracker-name-big {
-      font-family: var(--font-display);
-      font-size: 48px;
-      letter-spacing: 3px;
-      line-height: 1;
-      color: var(--accent);
-    }
-
-    .tracker-subtitle {
-      color: var(--muted);
-      font-size: 14px;
-      margin-top: 4px;
-    }
-
-    .back-btn {
-      margin-left: auto;
-      padding: 8px 20px;
-      background: var(--bg3);
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      color: var(--muted);
-      font-family: var(--font-cond);
-      font-size: 14px;
-      font-weight: 700;
-      letter-spacing: 1px;
-      text-transform: uppercase;
-      cursor: pointer;
-      transition: all .2s;
-    }
-
-    .back-btn:hover {
-      color: var(--text);
-      border-color: var(--muted);
-    }
-
     .week-nav {
       display: flex;
       align-items: center;
@@ -1049,9 +733,7 @@
     .tracker-day-num {
       font-family: var(--font-display);
       font-size: 32px;
-      background: linear-gradient(135deg, var(--red), var(--orange));
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
+      color: var(--accent);
     }
 
     .tracker-day-title {
@@ -1479,14 +1161,6 @@
     }
 
     @media(max-width:640px) {
-      nav {
-        padding: 0 16px;
-      }
-
-      .hero-title {
-        font-size: 56px;
-      }
-
       .tracker-table {
         display: block;
         overflow-x: auto;
@@ -1508,85 +1182,194 @@
         width: 100%;
       }
     }
+    /* Member selection */
+    body { background: #edf2fa; }
+    button, input, select { font: inherit; }
+    button, a { color: inherit; cursor: pointer; background: none; border: 0; text-decoration: none; }
+    :focus-visible { outline: 3px solid #158281; outline-offset: 3px; }
+    i[data-icon] { display: inline-grid; place-items: center; }
+    i svg { width: 24px; height: 24px; stroke: currentColor; fill: none; stroke-width: 1.65; stroke-linecap: round; stroke-linejoin: round; }
+    .page { margin: auto; min-height: 100dvh; max-width: 760px; background: var(--bg); }
+    #page-home {
+      background: radial-gradient(ellipse 95% 48% at 90% 102%, #c8ddfa, transparent),
+        radial-gradient(ellipse 110% 52% at 5% -4%, #afcef8, transparent),
+        linear-gradient(160deg, #e4efff, #fff 54%, #ebf4ff);
+      max-width: none;
+    }
+    #page-home.active { display: grid; place-items: center; }
+    .login { text-align: center; width: min(86%,400px); padding: 46px 0; }
+    .logo, .primary, .avatar, .identity, .today .time, .topbar, .notice, #members a {
+      display: flex;
+      align-items: center;
+    }
+    .logo { justify-content: center; font-size: 38px; letter-spacing: -1.8px; font-weight: 700; margin-bottom: 36px; gap: 10px; }
+    .logo i { transform: rotate(-36deg); color: var(--accent); }
+    .logo svg { width: 54px; height: 54px; stroke-width: 2.4; }
+    .login h1, dialog h2 { font-size: 21px; font-weight: 600; }
+    .login p, dialog p, .login small { color: var(--muted); font-size: 13px; margin: 6px 0 20px; }
+    #members { display: grid; gap: 12px; margin: 24px 0; }
+    #members a, .primary, dialog input {
+      background: white;
+      border: 1px solid #dae3f2;
+      border-radius: 32px;
+      min-height: 56px;
+      gap: 13px;
+      padding: 7px 20px 7px 9px;
+      box-shadow: 0 4px 14px #24477f0c;
+      font-weight: 500;
+      font-size: 15px;
+      text-align: left;
+      overflow-wrap: anywhere;
+    }
+    #members a::after { content: '›'; color: var(--accent); font-size: 24px; margin-left: auto; }
+    #members a:hover { border-color: var(--accent); }
+    .avatar { flex: none; width: 40px; height: 40px; border-radius: 50%; background: #e6edff; color: #355db0; justify-content: center; font-weight: 600; }
+    #members a:nth-child(3n+2) .avatar { background: #dcf6f5; color: #087773; }
+    #members a:nth-child(3n) .avatar { background: #efe8fe; color: #6543a4; }
+    .primary { color: white; background: var(--accent); width: 100%; justify-content: center; padding: 10px; min-height: 50px; }
+    .primary:hover { background: #27498f; }
+    .login small { display: block; margin: 14px auto; max-width: 290px; font-size: 12px; }
+    .link, .back { font-size: 14px; color: var(--accent); min-height: 44px; font-weight: 500; }
+    dialog { margin: auto; border: 0; border-radius: 22px; color: var(--text); padding: 24px; width: min(92%,420px); }
+    dialog::backdrop { background: #10265770; }
+    dialog label { display: block; margin: 20px 0 8px; font-size: 14px; }
+    dialog input { padding: 12px 16px; width: 100%; min-height: 46px; }
+    dialog .link { width: 100%; }
+    #error { color: var(--red); }
+    #water-history { white-space: pre-line; }
+
+    /* Personal dashboard */
+    .tracker-wrap, .program-wrap { padding: 20px 4% 120px; }
+    #page-tracker { background: linear-gradient(#395eb4 30px, #5678c6 88px, #a7b9e2 177px, #f8fdfd 340px); }
+    .topbar { color: white; gap: 6px; }
+    .topbar button, .time button, .time a { display: grid; place-items: center; width: 36px; height: 44px; }
+    .topbar .club { display: flex; justify-content: space-between; background: #ffffffe0; color: #171d2b; width: auto; height: 34px; flex: 1; border-radius: 24px; font-size: 13px; padding: 0 14px; }
+    .identity { color: white; margin: 14px 0 18px; gap: 15px; }
+    .identity .avatar { background: white; width: 52px; height: 52px; font-size: 20px; }
+    .identity h1 { font-size: 17px; font-weight: 600; overflow-wrap: anywhere; }
+    .identity p { font-size: 13px; color: #f4f6ff; }
+    .today { border: 1px solid #ffffffbf; background: linear-gradient(#ffffff9c,white); border-radius: 15px; padding: 14px 16px 8px; color: #20222a; font-size: 14px; }
+    .today strong, .notice strong { font-weight: 600; }
+    .today p { color: var(--muted); font-size: 13px; margin-top: 3px; }
+    .time { gap: 7px; margin-top: 10px; }
+    .time > i:first-child { color: #13a69d; }
+    .time > i:nth-of-type(2) { color: #da5164; }
+    .time > i svg { width: 17px; }
+    .time span { color: #494e56; margin-right: 5px; font-size: 13px; }
+    .time button { margin-left: auto; }
+    .time button svg, .time a svg { width: 27px; height: 27px; }
+    .notice { width: 100%; text-align: left; margin: 34px 0 21px; padding: 17px 15px; gap: 12px; background: #e9eefb; border-radius: 16px; box-shadow: 0 3px 4px #15294c28; color: #5b6375; font-size: 12px; }
+    .notice strong { display: block; color: #181d2a; font-size: 14px; margin-bottom: 3px; }
+    .notice i { border-radius: 8px; width: 60px; height: 60px; flex: none; background: linear-gradient(145deg,#456abb,#203f84); color: white; }
+    .notice svg { transform: rotate(-35deg); width: 43px; height: 43px; }
+    .notice b { font-size: 22px; margin-left: auto; }
+    .shortcuts, nav { display: grid; grid-template-columns: repeat(4,1fr); background: white; position: relative; text-align: center; }
+    .shortcuts { border: 1px solid var(--border); border-radius: 14px; padding: 20px 3px 26px; row-gap: 16px; }
+    .shortcuts > :not(#expand), nav > * { display: flex; flex-direction: column; align-items: center; gap: 8px; color: #545860; font-size: 12px; }
+    .shortcuts i { width: 43px; height: 43px; border: 1px solid var(--border); border-radius: 9px; box-shadow: 0 3px 10px #182f5212; color: #1b1f25; }
+    .shortcuts i svg { width: 21px; }
+    #expand { position: absolute; bottom: -18px; left: calc(50% - 18px); background: white; box-shadow: 0 1px 12px #2348771c; width: 36px; height: 36px; border-radius: 50%; color: var(--accent); font-size: 20px; padding-bottom: 6px; }
+    #expand[aria-expanded=true] { transform: rotate(180deg); }
+    #menu:not(.expanded) #expand ~ * { display: none; }
+    .summary { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin: 20px 0 28px; }
+    .summary a { background: white; border: 1px solid var(--border); border-radius: 10px; padding: 16px 12px; font-weight: 600; font-size: 13px; }
+    .summary span { margin-top: 20px; display: flex; gap: 8px; align-items: center; }
+    .summary small { color: #454956; font-weight: 400; font-size: 12px; }
+    progress { min-width: 0; width: 100%; height: 10px; accent-color: #10bcbc; border: 0; border-radius: 10px; overflow: hidden; }
+    progress::-webkit-progress-bar { background: #e2e3e6; }
+    progress::-webkit-progress-value { background: #10bcbc; border-radius: 10px; }
+    nav { position: fixed; bottom: 0; width: min(100%,760px); left: 50%; transform: translateX(-50%); grid-template-columns: repeat(5,1fr); z-index: 80; padding: 11px 0 max(12px,env(safe-area-inset-bottom)); box-shadow: 0 -5px 24px #22324a09; }
+    nav > * { gap: 3px; font-size: 11px; }
+    nav i { color: #202224; }
+    nav .fab { background: var(--accent); border-radius: 50%; width: 58px; height: 58px; justify-self: center; justify-content: center; margin: -35px 0 0; box-shadow: 0 6px 12px #253b6250; }
+    nav .fab i { color: white; }
+    .fab svg { width: 30px; height: 30px; }
+    nav [aria-current], nav [aria-current] i, .shortcuts > :hover i { color: var(--accent); }
+    .page.active { animation: none; }
+    .toast { bottom: 105px; }
+    .section-title { font-size: 26px; letter-spacing: 0; }
+    .day-header, .tracker-day-head, .nutrition-banner, .qr-section, .sched-day.active-day { background: var(--bg2); border-color: var(--border); }
+    .day-tab.active, .chart-tab.active, .save-btn, .scan-btn:first-child { background: var(--accent); border-color: var(--accent); color: white; }
+    .day-tab, .chart-tab, .save-btn, .week-nav select, .scan-btn { border-radius: 24px; letter-spacing: 0; min-height: 42px !important; font-size: 12px; }
+    .week-nav { position: sticky; top: 0; z-index: 10; background: var(--bg); padding: 10px 0; }
+    .week-nav .save-btn { margin-left: auto; }
+    .day-number, .tracker-day-num { font-size: 30px; }
+    .day-info h3, .tracker-day-title, .chart-section h4, .stat-card h4, .water-log-link, .nutrition-content h4 { font-size: 15px; letter-spacing: 0; color: var(--text); font-weight: 600; }
+    .exercise-name-clickable, .ex-sets, .ex-reps { color: var(--accent); }
+    .tracker-table td:first-child { color: var(--muted) !important; }
+    .tracker-table input, .input-stat { min-height: 44px; font-size: 16px; }
+    .chart-tabs { flex-wrap: wrap; }
+    .stats-grid { grid-template-columns: repeat(auto-fit,minmax(220px,1fr)); }
+    .day-tabs { display: grid; grid-template-columns: 1fr 1fr; }
+    .day-tab { padding: 7px; }
+    .schedule-grid { gap: 4px; }
+    .stat-card, .chart-section, .nutrition-banner { padding: 15px; }
+    .day-header, .tracker-day-head { padding: 14px; }
+    .nutrition-icon { display: none; }
+    .chart-tab { flex: 1; padding: 4px; font-size: 11px; }
+    @media (max-width: 480px) {
+      .week-nav label { display: none; }
+      .week-nav .save-btn { padding: 8px 14px; }
+      .summary a { font-size: 12px; padding: 16px 8px; }
+      .time { gap: 4px; }
+      .time span { font-size: 12px; }
+      .shortcuts > :not(#expand) { font-size: 11px; }
+    }
+    @media (max-width: 700px) {
+      .exercise-table, .tracker-table, .exercise-table tbody, .tracker-table tbody { display: block; }
+      .exercise-table thead, .tracker-table thead { position: absolute; clip-path: inset(100%); width: 1px; overflow: hidden; }
+      .exercise-table tr, .tracker-table tr { display: grid; padding: 14px; gap: 10px; align-items: center; border-bottom: 1px solid var(--border); }
+      .exercise-table tr { grid-template-columns: auto auto 1fr; }
+      .tracker-table tr { grid-template-columns: 1fr 1fr auto; }
+      .exercise-table td, .tracker-table td { padding: 0; border: none; }
+      .exercise-table td:first-child, .tracker-table td:first-child { display: none; }
+      .exercise-table td:nth-child(2), .tracker-table td:nth-child(2) { grid-column: 1/-1; }
+      .exercise-table td:nth-child(3)::after { content: ' set'; }
+      .exercise-table td:nth-child(4)::after { content: ' rep'; }
+      .exercise-table .ex-sets, .exercise-table .ex-reps { display: inline; }
+      .tracker-table td:is(:nth-child(3),:nth-child(4)) { display: grid; justify-items: center; gap: 3px; }
+      .tracker-table .input-num { width: 64px; }
+      .tracker-table td:last-child { text-align: center; }
+      .tracker-table td:last-child::before { content: 'vs minggu lalu'; display: block; font-size: 11px; color: var(--muted); }
+    }
   </style>
 </head>
 
 <body>
 
-  <nav>
-    <div class="nav-logo" onclick="showPage('home')">GYMBRO</div>
-    <div class="nav-tabs">
-      <button class="nav-tab active" onclick="showPage('home')">Home</button>
-      <button class="nav-tab" onclick="showPage('program')">Program</button>
+  <main id="page-home" class="page active">
+    <div class="login">
+      <div class="logo"><i data-icon="lift"></i>GymBro</div>
+      <h1>Pilih member</h1>
+      <p>Pilih namamu untuk membuka dashboard.</p>
+      <div id="members"></div>
+      <button class="primary" onclick="addMember()"><i data-icon="add"></i>Tambah member</button>
+      <small id="slots"></small>
+      <button class="link" onclick="showPage('program')">Lihat program latihan ›</button>
     </div>
-  </nav>
+  </main>
 
-  <div id="page-home" class="page active">
-    <div class="home-hero">
-      <p class="hero-eyebrow">4 Days · 12 Weeks · Zero Excuses</p>
-      <h1 class="hero-title">GYMBRO</h1>
-      <p class="hero-sub">Program Fat Loss + Muscle Building khusus untuk Sinung, Awal, dan Rudi. Track progress
-        angkatan setiap minggu.</p>
-      <div class="hero-badges">
-        <span class="badge badge-red">🔥 4x / Minggu</span>
-        <span class="badge badge-gold">⚡ Upper-Lower Split</span>
-        <span class="badge badge-green">📈 12 Minggu</span>
-      </div>
-    </div>
-    <div class="user-grid">
-      <div class="user-card" style="--accent:var(--red);--avatar-bg:rgba(255,45,85,.15)"
-        onclick="openTracker('Sinung','🦁','var(--red)','rgba(255,45,85,.15)')">
-        <div class="user-avatar">🦁</div>
-        <div class="user-name">SINUNG</div>
-        <div class="user-role">Fat Loss + Muscle Builder</div>
-        <div class="user-stats">
-          <div class="user-stat"><span class="user-stat-val" id="stat-Sinung-weeks"
-              style="color:var(--red)">0</span><span class="user-stat-lbl">Minggu</span></div>
-          <div class="user-stat"><span class="user-stat-val" id="stat-Sinung-sessions"
-              style="color:var(--red)">0</span><span class="user-stat-lbl">Sesi</span></div>
-          <div class="user-stat"><span class="user-stat-val" id="stat-Sinung-wb" style="color:var(--red)">—</span><span
-              class="user-stat-lbl">BB (kg)</span></div>
-        </div>
-        <button class="user-cta" style="background:var(--red)">BUKA TRACKER →</button>
-      </div>
-
-      <div class="user-card" style="--accent:var(--blue);--avatar-bg:rgba(79,195,247,.15)"
-        onclick="openTracker('Awal','🐺','var(--blue)','rgba(79,195,247,.15)')">
-        <div class="user-avatar">🐺</div>
-        <div class="user-name">AWAL</div>
-        <div class="user-role">Fat Loss + Muscle Builder</div>
-        <div class="user-stats">
-          <div class="user-stat"><span class="user-stat-val" id="stat-Awal-weeks"
-              style="color:var(--blue)">0</span><span class="user-stat-lbl">Minggu</span></div>
-          <div class="user-stat"><span class="user-stat-val" id="stat-Awal-sessions"
-              style="color:var(--blue)">0</span><span class="user-stat-lbl">Sesi</span></div>
-          <div class="user-stat"><span class="user-stat-val" id="stat-Awal-wb" style="color:var(--blue)">—</span><span
-              class="user-stat-lbl">BB (kg)</span></div>
-        </div>
-        <button class="user-cta" style="background:var(--blue);color:#000">BUKA TRACKER →</button>
-      </div>
-
-      <div class="user-card" style="--accent:var(--green);--avatar-bg:rgba(0,230,118,.15)"
-        onclick="openTracker('Rudi','🐉','var(--green)','rgba(0,230,118,.15)')">
-        <div class="user-avatar">🐉</div>
-        <div class="user-name">RUDI</div>
-        <div class="user-role">Fat Loss + Muscle Builder</div>
-        <div class="user-stats">
-          <div class="user-stat"><span class="user-stat-val" id="stat-Rudi-weeks"
-              style="color:var(--green)">0</span><span class="user-stat-lbl">Minggu</span></div>
-          <div class="user-stat"><span class="user-stat-val" id="stat-Rudi-sessions"
-              style="color:var(--green)">0</span><span class="user-stat-lbl">Sesi</span></div>
-          <div class="user-stat"><span class="user-stat-val" id="stat-Rudi-wb" style="color:var(--green)">—</span><span
-              class="user-stat-lbl">BB (kg)</span></div>
-        </div>
-        <button class="user-cta" style="background:var(--green);color:#000">BUKA TRACKER →</button>
-      </div>
-    </div>
-  </div>
+  <dialog id="add">
+    <form id="member-form">
+      <h2>Tambah member</h2>
+      <label for="name">Nama member</label>
+      <input id="name" autocomplete="off" required maxlength="40" placeholder="Masukkan nama" />
+      <p>Profil dan catatan baru hanya tersimpan di browser ini. Siapa pun yang memakai browser ini dapat membukanya.</p>
+      <p role="alert" id="error"></p>
+      <button class="primary">Simpan dan buka profil</button>
+      <button class="link" type="button" onclick="this.closest('dialog').close()">Batal</button>
+    </form>
+  </dialog>
+  <dialog id="local-water">
+    <h2>Riwayat minum</h2>
+    <p id="water-history"></p>
+    <button class="primary" onclick="this.closest('dialog').close()">Tutup</button>
+  </dialog>
 
   <div id="page-program" class="page">
     <div class="program-wrap">
-      <div class="section-title">PROGRAM</div>
+      <button class="back" onclick="showPage(currentUser ? 'tracker' : 'home')">‹ Kembali</button>
+      <h1 class="section-title">Program latihan</h1>
       <p class="section-sub">Upper-Lower Split · 4x/Minggu · Fat Loss + Muscle Building</p>
       <div class="schedule-grid">
         <div class="sched-day active-day">
@@ -1634,18 +1417,107 @@
 
   <div id="page-tracker" class="page">
     <div class="tracker-wrap">
-      <div class="tracker-header">
-        <div class="tracker-avatar" id="tr-avatar">🦁</div>
-        <div>
-          <div class="tracker-name-big" id="tr-name">SINUNG</div>
-          <div class="tracker-subtitle">Progress Tracker · 12 Minggu</div>
+      <header id="overview">
+        <div class="topbar">
+          <button class="club" onclick="location.assign(location.pathname)">GymBro Fitness Club <span>⌄</span></button>
+          <button aria-label="Program latihan" onclick="showPage('program')"><i data-icon="calendar"></i></button>
+          <button aria-label="Ganti member" onclick="location.assign(location.pathname)"><i data-icon="people"></i></button>
+          <button aria-label="Tambah member" onclick="addMember()"><i data-icon="add"></i></button>
         </div>
-        <button class="back-btn" onclick="showPage('home')">← Kembali</button>
+        <div class="identity">
+          <span class="avatar" id="initial"></span>
+          <div><h1 id="tr-name"></h1><p id="status"></p></div>
+        </div>
+        <div class="today">
+          <div>Hari ini &nbsp;<strong id="date"></strong></div>
+          <p id="schedule"></p>
+          <div class="time">
+            <i data-icon="clock"></i><span id="week-label"></span>
+            <i data-icon="lift"></i><span id="total"></span>
+            <button aria-label="Lihat jadwal" onclick="showPage('program')"><i data-icon="calendar"></i></button>
+            <a href="#progress" aria-label="Riwayat progres"><i data-icon="history"></i></a>
+          </div>
+        </div>
+      </header>
+      <button class="notice" onclick="showPage('program')">
+        <i data-icon="lift"></i><span><strong>Program Upper / Lower</strong>4 hari latihan per minggu · 12 minggu</span><b>›</b>
+      </button>
+      <div class="shortcuts" id="menu">
+        <a href="#tracker-days"><i data-icon="lift"></i>Latihan</a>
+        <a href="#stats"><i data-icon="body"></i>Data tubuh</a>
+        <button onclick="openWaterLogModal()"><i data-icon="drop"></i>Minum</button>
+        <a href="#nutrition"><i data-icon="food"></i>Nutrisi</a>
+        <button id="expand" aria-expanded="false" aria-label="Menu lainnya" onclick="expandMenu()">⌄</button>
+        <a href="#progress"><i data-icon="chart"></i>Grafik</a>
+        <button onclick="showPage('program')"><i data-icon="calendar"></i>Program</button>
+        <a href="./index.html"><i data-icon="people"></i>Member</a>
+        <button onclick="addMember()"><i data-icon="add"></i>Tambah</button>
       </div>
+      <div class="summary">
+        <a href="#tracker-days">Latihan minggu ini ›<span><progress id="days-bar" max="4"></progress><small id="days-count"></small></span></a>
+        <a href="#progress">Total sesi ›<span><progress id="all-bar" max="48"></progress><small id="all-count"></small></span></a>
+      </div>
+      <nav>
+        <a href="#overview"><i data-icon="home"></i>Home</a>
+        <a href="#menu" onclick="expandMenu(true)"><i data-icon="menu"></i>Menu</a>
+        <a href="#tracker-days" class="fab" aria-label="Catat latihan"><i data-icon="alarm"></i></a>
+        <button onclick="showPage('program')"><i data-icon="calendar"></i>Program</button>
+        <a href="./index.html"><i data-icon="body"></i>Member</a>
+      </nav>
+      <div class="week-nav">
+        <label for="week-select">Periode</label>
+        <select id="week-select" onchange="onWeekChange()">
+          <option value="1" selected>Minggu 1</option>
+          <option value="2">Minggu 2</option>
+          <option value="3">Minggu 3</option>
+          <option value="4">Minggu 4</option>
+          <option value="5">Minggu 5</option>
+          <option value="6">Minggu 6</option>
+          <option value="7">Minggu 7</option>
+          <option value="8">Minggu 8</option>
+          <option value="9">Minggu 9</option>
+          <option value="10">Minggu 10</option>
+          <option value="11">Minggu 11</option>
+          <option value="12">Minggu 12</option>
+        </select>
+        <button class="save-btn" onclick="saveWeekData(this)">💾 SIMPAN</button>
+      </div>
+      <div class="chart-section" id="progress">
+        <h4>Progres 12 minggu</h4>
+        <div class="chart-tabs">
+          <button class="chart-tab active" onclick="switchChart('bb',this)">Berat Badan</button>
+          <button class="chart-tab" onclick="switchChart('waist',this)">Lingkar Pinggang</button>
+          <button class="chart-tab" onclick="switchChart('lift',this)">Angkatan Utama</button>
+        </div>
+        <canvas id="progress-chart" height="90"></canvas>
+      </div>
+      <div class="stats-grid" id="stats">
+        <div class="stat-card">
+          <h4>⚖️ Berat Badan</h4>
+          <div id="bb-inputs"></div>
+        </div>
+        <div class="stat-card">
+          <h4>📏 Lingkar Pinggang</h4>
+          <div id="waist-inputs"></div>
+        </div>
+        <div class="stat-card">
+          <button class="water-log-link" onclick="openWaterLogModal()">Riwayat minum ›</button>
+          <div class="stat-input-row">
+            <span class="stat-week-lbl">Hari ini</span>
+            <input class="input-stat" type="number" step="0.1" min="0" aria-label="Air hari ini (liter)" id="input-water" placeholder="0.0"
+              oninput="validateWaterInput(this)" />
+            <span class="stat-unit">liter</span>
+          </div>
+          <button class="save-btn" onclick="saveWaterAndAlert()" style="margin-top:8px;width:100%;">💾 SIMPAN AIR</button>
+          <div class="water-alert" id="water-alert"></div>
+          <div style="font-size:12px;color:var(--muted);margin-top:4px">Target: Minimum 2 liter/hari</div>
+        </div>
+      </div>
+      <div id="tracker-days"></div>
       <div id="qr-container" class="qr-section-placeholder">
         <!-- QR code akan muncul di sini -->
       </div>
-      <div class="nutrition-banner">
+      <div class="nutrition-banner" id="nutrition">
         <div class="nutrition-icon">🍽️</div>
         <div class="nutrition-content" style="flex: 1;">
           <h4>Reminder Nutrisi & AI Scanner</h4>
@@ -1680,57 +1552,6 @@
           </div>
         </div>
       </div>
-      <div class="week-nav">
-        <label>MINGGU KE:</label>
-        <select id="week-select" onchange="onWeekChange()">
-          <option value="1" selected>Minggu 1</option>
-          <option value="2">Minggu 2</option>
-          <option value="3">Minggu 3</option>
-          <option value="4">Minggu 4</option>
-          <option value="5">Minggu 5</option>
-          <option value="6">Minggu 6</option>
-          <option value="7">Minggu 7</option>
-          <option value="8">Minggu 8</option>
-          <option value="9">Minggu 9</option>
-          <option value="10">Minggu 10</option>
-          <option value="11">Minggu 11</option>
-          <option value="12">Minggu 12</option>
-        </select>
-        <button class="save-btn" onclick="saveWeekData(this)">💾 SIMPAN</button>
-      </div>
-      <div class="chart-section">
-        <h4>📈 Progress Chart</h4>
-        <div class="chart-tabs">
-          <button class="chart-tab active" onclick="switchChart('bb',this)">Berat Badan</button>
-          <button class="chart-tab" onclick="switchChart('waist',this)">Lingkar Pinggang</button>
-          <button class="chart-tab" onclick="switchChart('lift',this)">Angkatan Utama</button>
-        </div>
-        <canvas id="progress-chart" height="90"></canvas>
-      </div>
-      <div class="stats-grid">
-        <div class="stat-card">
-          <h4>⚖️ Berat Badan</h4>
-          <div id="bb-inputs"></div>
-        </div>
-        <div class="stat-card">
-          <h4>📏 Lingkar Pinggang</h4>
-          <div id="waist-inputs"></div>
-        </div>
-        <div class="stat-card">
-          <h4 class="water-log-link" onclick="openWaterLogModal()">💧 Konsumsi Air 📊</h4>
-          <div class="stat-input-row">
-            <span class="stat-week-lbl">Hari ini</span>
-            <input class="input-stat" type="number" step="0.1" min="0" id="input-water" placeholder="0.0"
-              oninput="validateWaterInput(this)" />
-            <span class="stat-unit">liter</span>
-          </div>
-          <button class="save-btn" onclick="saveWaterAndAlert()" style="margin-top:8px;width:100%;">💾 SIMPAN
-            AIR</button>
-          <div class="water-alert" id="water-alert"></div>
-          <div style="font-size:12px;color:var(--muted);margin-top:4px">Target: Minimum 2 liter/hari</div>
-        </div>
-      </div>
-      <div id="tracker-days"></div>
     </div>
   </div>
 
@@ -1914,7 +1735,13 @@
         const callbackName = `cb_${Date.now()}_${Math.random().toString(36).substring(2, 10)}`;
         const script = document.createElement('script');
 
+        const loadTimeout = setTimeout(() => {
+          script.remove();
+          delete window[callbackName];
+          reject(new Error('Waktu tunggu habis'));
+        }, 15000);
         window[callbackName] = (data) => {
+          clearTimeout(loadTimeout);
           delete window[callbackName];
           document.body.removeChild(script);
 
@@ -1924,7 +1751,7 @@
               bb: data.bb || null,
               waist: data.waist || null
             };
-            weekCache[cacheKey] = normalizedData;
+            weekCache[cacheKey] ??= normalizedData;
             console.log(`✅ Week ${week} loaded via JSONP`);
             resolve(normalizedData);
           } else {
@@ -1934,6 +1761,7 @@
 
         script.src = `${APPS_SCRIPT_URL}?user=${user}&week=${week}&callback=${callbackName}`;
         script.onerror = () => {
+          clearTimeout(loadTimeout);
           delete window[callbackName];
           document.body.removeChild(script);
           reject(new Error('Network error when fetching data'));
@@ -2172,6 +2000,14 @@
     // ============================================================
 
     async function openWaterLogModal() {
+      if (localProfile) {
+        const history = JSON.parse(getUserData('waterLog') || '[]');
+        document.getElementById('water-history').textContent = history.slice(-30).reverse()
+          .map(entry => new Date(entry.time).toLocaleString('id-ID') + ' • ' + entry.ml + ' ml')
+          .join('\n') || 'Belum ada catatan.';
+        document.getElementById('local-water').showModal();
+        return;
+      }
       const modal = document.getElementById('waterLogModal');
       const container = document.getElementById('waterLogContainer');
 
@@ -2455,7 +2291,14 @@
         const amountMl = Math.round(waterValue * 1000);
 
         // Gunakan JSONP untuk menyimpan data (GET request)
-        const success = await saveWaterToSheetsJSONP(currentUser, amountMl);
+        let success = true;
+        if (localProfile) {
+          const history = JSON.parse(getUserData('waterLog') || '[]');
+          history.push({ time: Date.now(), ml: amountMl });
+          setUserData('waterLog', JSON.stringify(history));
+        } else {
+          success = await saveWaterToSheetsJSONP(currentUser, amountMl);
+        }
 
         if (success) {
           if (waterValue < 2) {
@@ -2720,9 +2563,9 @@
           rows += `
             <tr>
               <td style="width:28px;font-family:var(--font-cond);font-size:15px;font-weight:700;color:var(--border)">${String(ei + 1).padStart(2, '0')}</td>
-              <td><div class="exercise-name-clickable" data-exercise="${ex.name}">📹 ${ex.name}</div><div style="font-size:11px;color:var(--muted)">${ex.sets} set × ${ex.reps}</div></td>
-              <td style="text-align:center"><input class="input-num" type="number" min="0" step="0.5" id="kg-${di}-${ei}" placeholder="—" oninput="onInputChange(this,'${di}-${ei}')"/><span style="font-size:11px;color:var(--muted)">kg</span></td>
-              <td style="text-align:center"><input class="input-num" type="number" min="0" step="1" id="rep-${di}-${ei}" placeholder="—" oninput="onInputChange(this,'${di}-${ei}')"/><span style="font-size:11px;color:var(--muted)">rep</span></td>
+              <td><div class="exercise-name-clickable" role="button" tabindex="0" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();this.click()}" data-exercise="${ex.name}">📹 ${ex.name}</div><div style="font-size:11px;color:var(--muted)">${ex.sets} set × ${ex.reps}</div></td>
+              <td style="text-align:center"><input class="input-num" type="number" min="0" step="0.5" aria-label="Beban (kg) ${ex.name}" id="kg-${di}-${ei}" placeholder="—" oninput="onInputChange(this,'${di}-${ei}')"/><span style="font-size:11px;color:var(--muted)">kg</span></td>
+              <td style="text-align:center"><input class="input-num" type="number" min="0" step="1" aria-label="Repetisi ${ex.name}" id="rep-${di}-${ei}" placeholder="—" oninput="onInputChange(this,'${di}-${ei}')"/><span style="font-size:11px;color:var(--muted)">rep</span></td>
               <td style="text-align:center;min-width:80px"><span id="diff-${di}-${ei}" class="diff-neu">—</span><span id="pr-${di}-${ei}" class="pr-badge">🏆 PR!</span></td>
             </tr>`;
         });
@@ -2745,8 +2588,8 @@
       const bbVal = getUserData(`bb-w${week}`) || '';
       const waistVal = getUserData(`waist-w${week}`) || '';
 
-      document.getElementById('bb-inputs').innerHTML = `<div class="stat-input-row"><span class="stat-week-lbl">Minggu ${week}</span><input class="input-stat" type="number" step="0.1" min="0" id="input-bb" value="${bbVal}" placeholder="0.0"/><span class="stat-unit">kg</span></div><div style="font-size:12px;color:var(--muted);margin-top:4px">Ukur setiap Senin pagi sebelum makan</div>`;
-      document.getElementById('waist-inputs').innerHTML = `<div class="stat-input-row"><span class="stat-week-lbl">Minggu ${week}</span><input class="input-stat" type="number" step="0.1" min="0" id="input-waist" value="${waistVal}" placeholder="0.0"/><span class="stat-unit">cm</span></div><div style="font-size:12px;color:var(--muted);margin-top:4px">Ukur setiap Senin pagi</div>`;
+      document.getElementById('bb-inputs').innerHTML = `<div class="stat-input-row"><span class="stat-week-lbl">Minggu ${week}</span><input class="input-stat" type="number" step="0.1" min="0" aria-label="Berat badan (kg)" id="input-bb" value="${bbVal}" placeholder="0.0"/><span class="stat-unit">kg</span></div><div style="font-size:12px;color:var(--muted);margin-top:4px">Ukur setiap Senin pagi sebelum makan</div>`;
+      document.getElementById('waist-inputs').innerHTML = `<div class="stat-input-row"><span class="stat-week-lbl">Minggu ${week}</span><input class="input-stat" type="number" step="0.1" min="0" aria-label="Lingkar pinggang (cm)" id="input-waist" value="${waistVal}" placeholder="0.0"/><span class="stat-unit">cm</span></div><div style="font-size:12px;color:var(--muted);margin-top:4px">Ukur setiap Senin pagi</div>`;
     }
 
     function getUserData(key) {
@@ -2754,7 +2597,8 @@
     }
 
     function setUserData(key, value) {
-      if (value && value !== '') localStorage.setItem(`${currentUser}-${key}`, value);
+      if (value === '') localStorage.removeItem(currentUser + '-' + key);
+      else localStorage.setItem(currentUser + '-' + key, value);
     }
 
     function onInputChange(el, key) {
@@ -2787,57 +2631,6 @@
       prEl.classList.toggle('show', cur > 0 && cur > maxEver && maxEver > 0);
     }
 
-    async function loadWeekData(week) {
-      const container = document.getElementById('tracker-days');
-      if (container) {
-        container.innerHTML = '<div class="skeleton-loader"></div>';
-      }
-      try {
-        const data = await fetchWeekFromSheets(currentUser, week);
-        const lifts = data.lifts || [];
-        buildTrackerDays();
-        DAYS.forEach((day, di) => {
-          day.exercises.forEach((_, ei) => {
-            const idx = di * 7 + ei;
-            const lift = lifts[idx] || {};
-            const kgValue = lift.kg !== undefined && lift.kg !== null && lift.kg !== '' ? lift.kg : '';
-            const repValue = lift.rep !== undefined && lift.rep !== null && lift.rep !== '' ? lift.rep : '';
-            const kgEl = document.getElementById(`kg-${di}-${ei}`);
-            const repEl = document.getElementById(`rep-${di}-${ei}`);
-            if (kgEl) {
-              kgEl.value = kgValue;
-              kgEl.classList.toggle('has-val', kgValue !== '');
-            }
-            if (repEl) {
-              repEl.value = repValue;
-              repEl.classList.toggle('has-val', repValue !== '');
-            }
-            updateDiff(`${di}-${ei}`);
-            if (kgValue) setUserData(`lift-w${week}-${di}-${ei}-kg`, kgValue);
-            if (repValue) setUserData(`lift-w${week}-${di}-${ei}-rep`, repValue);
-          });
-        });
-        const bb = data.bb ? parseFloat(data.bb) : null;
-        const waist = data.waist ? parseFloat(data.waist) : null;
-        if (bb) {
-          setUserData(`bb-w${week}`, bb);
-          const bbInput = document.getElementById('input-bb');
-          if (bbInput) bbInput.value = bb;
-        }
-        if (waist) {
-          setUserData(`waist-w${week}`, waist);
-          const waistInput = document.getElementById('input-waist');
-          if (waistInput) waistInput.value = waist;
-        }
-        buildChart();
-        console.log('✅ Load selesai!');
-      } catch (e) {
-        console.error('❌ Load failed:', e);
-        showToast('Gagal load data: ' + e.message, 'error');
-        buildTrackerDays();
-      }
-    }
-
     async function saveWeekData(btn) {
       const w = parseInt(document.getElementById('week-select').value) || 1;
       const lifts = [];
@@ -2846,39 +2639,29 @@
           const kg = document.getElementById(`kg-${di}-${ei}`)?.value || '';
           const rep = document.getElementById(`rep-${di}-${ei}`)?.value || '';
           lifts.push({ kg, rep });
-          if (kg) setUserData(`lift-w${w}-${di}-${ei}-kg`, kg);
-          if (rep) setUserData(`lift-w${w}-${di}-${ei}-rep`, rep);
+          setUserData(`lift-w${w}-${di}-${ei}-kg`, kg);
+          setUserData(`lift-w${w}-${di}-${ei}-rep`, rep);
         });
       });
       const bb = document.getElementById('input-bb')?.value || '';
       const waist = document.getElementById('input-waist')?.value || '';
-      if (bb) setUserData(`bb-w${w}`, bb);
-      if (waist) setUserData(`waist-w${w}`, waist);
+      setUserData(`bb-w${w}`, bb);
+      setUserData(`waist-w${w}`, waist);
       btn.disabled = true;
+      byId('week-select').disabled = true;
+      weekCache[currentUser + '_' + w] = { lifts, bb, waist };
+      renderSummary();
+      buildChart();
       try {
-        await saveWeekToSheets(currentUser, w, lifts, bb, waist);
-        showToast('✅ Data tersimpan!');
-        buildChart();
+        if (!localProfile) await saveWeekToSheets(currentUser, w, lifts, bb, waist);
+        showToast(localProfile ? 'Tersimpan di browser ini' : 'Data tersimpan');
       } catch (e) {
         showToast('⚠️ Gagal simpan ke Sheets, tersimpan lokal', 'error');
       }
       btn.disabled = false;
+      byId('week-select').disabled = false;
       btn.classList.add('saved');
       setTimeout(() => btn.classList.remove('saved'), 2000);
-    }
-
-    async function onWeekChange() {
-      const weekSelect = document.getElementById('week-select');
-      if (!weekSelect) return;
-      const week = parseInt(weekSelect.value);
-      
-      // Update labels dan value BB/Pinggang secara dinamis
-      buildBodyStatInputs();
-      
-      showSkeletonInTracker();
-      await loadWeekData(week);
-      hideSkeletonInTracker();
-      buildChart();
     }
 
     // ============================================================
@@ -3162,30 +2945,114 @@
       reader.onerror = error => reject(error);
     });
 
-    function updateHomeStats() {
-      ['Sinung', 'Awal', 'Rudi'].forEach(name => {
-        let sessions = 0, maxWeek = 0;
-        for (let w = 1; w <= 12; w++) {
-          let hasData = false;
-          DAYS.forEach((d, di) => {
-            d.exercises.forEach((_, ei) => {
-              if (localStorage.getItem(`${name}-lift-w${w}-${di}-${ei}-kg`)) hasData = true;
-            });
-          });
-          if (hasData) { sessions += 4; maxWeek = w; }
-        }
-        const bb = localStorage.getItem(`${name}-bb-w${maxWeek}`) || '—';
-        document.getElementById(`stat-${name}-weeks`).textContent = maxWeek;
-        document.getElementById(`stat-${name}-sessions`).textContent = sessions;
-        document.getElementById(`stat-${name}-wb`).textContent = bb !== '—' ? parseFloat(bb).toFixed(1) : '—';
-      });
+    const paths = {
+      lift: 'M2 10v4m3-7v10m3-12v14m8-14v14m3-12v10m3-7v4M8 12h8',
+      calendar: 'M4 5h16v16H4zM4 10h16M8 3v4m8-4v4',
+      people: 'M12 20H2v-3a5 5 0 0 1 10 0zm-5-10a3 3 0 1 1 0-6 3 3 0 1 1 0 6zm8 3q7-1 7 7h-7m1-10a3 3 0 1 0 0-6',
+      add: 'M14 21H2v-2a6 6 0 0 1 12 0zm-6-11a3.5 3.5 0 1 1 0-7 3.5 3.5 0 1 1 0 7zm10-3v8m-4-4h8',
+      clock: 'M12 3a9 9 0 1 0 .01 0M12 7v5l-3 3',
+      history: 'M3 6v5h5M3 11a9 9 0 1 1 2 7M12 7v5l4 3',
+      body: 'M12 11a4 4 0 1 0 .01-8 4 4 0 1 0-.01 8zM4 21a8 7 0 0 1 16 0z',
+      drop: 'M12 2Q5 11 5 15a7 7 0 0 0 14 0q0-4-7-13zM9 15q0 3 3 3',
+      food: 'M4 3v6q3 5 6 0V3M7 3v18M19 3q-5 2-5 10h5zm0 10v8',
+      home: 'M3 11l9-8 9 8v9H3zM9 17h6',
+      chart: 'M3 3v18h18M7 15l5-6 4 3 5-7',
+      menu: 'M4 5h16M4 12h16M4 19h16',
+      alarm: 'M12 5a8 8 0 1 0 .01 0M12 8v5l-3 2M2 7Q1 1 7 3m10 0q6-2 5 4M6 19l-2 3m14-3 2 3'
+    };
+    document.querySelectorAll('[data-icon]').forEach(el => {
+      el.innerHTML = `<svg aria-hidden="true" viewBox="0 0 24 24"><path d="${paths[el.dataset.icon]}"/></svg>`;
+    });
+
+    const byId = id => document.getElementById(id);
+    const rosterKey = 'gymbro.members.v1';
+    const original = ['Sinung', 'Awal', 'Rudi'].map(id => ({ id, name: id }));
+    const readMembers = () => JSON.parse(localStorage.getItem(rosterKey) || '[]');
+    const members = original.concat(readMembers());
+    const profile = members.find(m => m.id === new URLSearchParams(location.search).get('member'));
+    const localProfile = profile && !original.includes(profile);
+    const initials = name => name.split(' ').slice(0, 2).map(word => word[0]).join('').toUpperCase();
+
+    function renderMembers() {
+      for (const member of members) {
+        const row = document.createElement('a');
+        row.href = '?member=' + encodeURIComponent(member.id);
+        const avatar = document.createElement('span');
+        avatar.className = 'avatar';
+        avatar.textContent = initials(member.name);
+        avatar.setAttribute('aria-hidden', 'true');
+        row.append(avatar, member.name);
+        byId('members').append(row);
+      }
+      const remaining = 6 - members.length;
+      byId('slots').textContent = remaining > 0
+        ? members.length + ' dari 6 member tim sudah terdaftar.'
+        : members.length + ' member • Kamu tetap bisa menambah member.';
+    }
+
+    function addMember() {
+      byId('error').textContent = '';
+      byId('member-form').reset();
+      byId('add').showModal();
+      byId('name').focus();
+    }
+
+    byId('member-form').onsubmit = event => {
+      event.preventDefault();
+      const name = byId('name').value.normalize().trim().replace(/\s+/g, ' ');
+      const saved = readMembers();
+      if (!/^[\p{L}][\p{L}\p{M} .’'-]*$/u.test(name)) {
+        byId('error').textContent = 'Masukkan nama dengan huruf.';
+        return;
+      }
+      if (original.concat(saved).some(m => m.name.toLowerCase() === name.toLowerCase())) {
+        byId('error').textContent = 'Nama sudah ada. Tambahkan nama belakang.';
+        return;
+      }
+      const id = 'local-' + Array.from(crypto.getRandomValues(new Uint32Array(4))).join('-');
+      try {
+        localStorage.setItem(rosterKey, JSON.stringify([...saved, { id, name }]));
+        location.assign('?member=' + id);
+      } catch {
+        byId('error').textContent = 'Penyimpanan browser tidak tersedia.';
+      }
+    };
+
+    function expandMenu(open = !byId('menu').classList.contains('expanded')) {
+      byId('menu').classList.toggle('expanded', open);
+      byId('expand').setAttribute('aria-expanded', String(open));
+    }
+
+    function renderSummary() {
+      const selected = Number(byId('week-select').value);
+      let total = 0, days = 0;
+      for (let w = 1; w <= 12; w++) {
+        const lifts = weekCache[currentUser + '_' + w]?.lifts || storedWeek(w).lifts;
+        const count = DAYS.filter((day, di) => day.exercises.some((_, ei) => {
+          const lift = lifts[di * 7 + ei];
+          return Number(lift?.kg) > 0 || Number(lift?.rep) > 0;
+        })).length;
+        total += count;
+        if (w === selected) days = count;
+      }
+      byId('week-label').textContent = 'Minggu ' + selected;
+      byId('total').textContent = total + ' sesi';
+      byId('days-bar').value = days;
+      byId('days-count').textContent = days + '/4';
+      byId('all-bar').value = total;
+      byId('all-count').textContent = total + '/48';
     }
 
     function buildChart() {
+      if (!byId('progress-chart')) return;
+      if (!window.Chart) {
+        document.getElementById('progress-chart').replaceWith('Grafik tidak tersedia. Periksa koneksi internet.');
+        return;
+      }
       const ctx = document.getElementById('progress-chart');
       if (progressChart) progressChart.destroy();
       const labels = Array.from({ length: 12 }, (_, i) => `W${i + 1}`);
-      const accentHex = { 'var(--red)': '#ff2d55', 'var(--blue)': '#4fc3f7', 'var(--green)': '#00e676' }[currentAccent] || '#ff2d55';
+      const accentHex = { 'var(--red)': '#ff2d55', 'var(--blue)': '#385fb6', 'var(--green)': '#008778' }[currentAccent] || '#ff2d55';
 
       function getVal(type, week, di, ei) {
         const cached = weekCache[`${currentUser}_${week}`];
@@ -3206,10 +3073,10 @@
         datasets = [{ label: 'Berat Badan (kg)', data, borderColor: accentHex, backgroundColor: 'transparent', tension: .4, pointRadius: 5, pointBackgroundColor: accentHex, spanGaps: true }];
       } else if (currentChartType === 'waist') {
         const data = labels.map((_, i) => getVal('waist', i + 1));
-        datasets = [{ label: 'Lingkar Pinggang (cm)', data, borderColor: '#f5c842', backgroundColor: 'transparent', tension: .4, pointRadius: 5, pointBackgroundColor: '#f5c842', spanGaps: true }];
+        datasets = [{ label: 'Lingkar Pinggang (cm)', data, borderColor: '#bf6a11', backgroundColor: 'transparent', tension: .4, pointRadius: 5, pointBackgroundColor: '#bf6a11', spanGaps: true }];
       } else {
         const mainLifts = [{ di: 0, ei: 0, lbl: 'Bench Press' }, { di: 1, ei: 0, lbl: 'Squat' }, { di: 3, ei: 0, lbl: 'RDL' }];
-        const colors = [accentHex, '#f5c842', '#00e676'];
+        const colors = [accentHex, '#bf6a11', '#008778'];
         datasets = mainLifts.map((lift, li) => ({
           label: lift.lbl,
           data: labels.map((_, wi) => getVal('kg', wi + 1, lift.di, lift.ei)),
@@ -3222,10 +3089,10 @@
         data: { labels, datasets },
         options: {
           responsive: true, interaction: { mode: 'index', intersect: false },
-          plugins: { legend: { labels: { color: '#888', font: { family: 'Barlow', size: 12 } } }, tooltip: { backgroundColor: '#16161f', borderColor: '#2a2a3a', borderWidth: 1, titleColor: '#fff', bodyColor: '#888' } },
+          plugins: { legend: { labels: { color: '#888', font: { family: 'Poppins', size: 12 } } }, tooltip: { backgroundColor: '#16161f', borderColor: '#2a2a3a', borderWidth: 1, titleColor: '#fff', bodyColor: '#888' } },
           scales: {
-            x: { grid: { color: 'rgba(255,255,255,.04)' }, ticks: { color: '#666', font: { family: 'Barlow', size: 11 } } },
-            y: { grid: { color: 'rgba(255,255,255,.04)' }, ticks: { color: '#666', font: { family: 'Barlow', size: 11 } } }
+            x: { grid: { color: '#e4e9f4' }, ticks: { color: '#666', font: { family: 'Poppins', size: 11 } } },
+            y: { grid: { color: '#e4e9f4' }, ticks: { color: '#666', font: { family: 'Poppins', size: 11 } } }
           }
         }
       });
@@ -3291,16 +3158,6 @@
       return prefetchPromise;
     }
 
-    function showSkeletonInTracker() {
-      const container = document.getElementById('tracker-days');
-      if (container) container.style.opacity = '0.5';
-    }
-
-    function hideSkeletonInTracker() {
-      const container = document.getElementById('tracker-days');
-      if (container) container.style.opacity = '1';
-    }
-
     function populateWeekData(week, data) {
       const lifts = data.lifts || [];
       DAYS.forEach((day, di) => {
@@ -3341,66 +3198,90 @@
     // ============================================================
     // OPEN TRACKER
     // ============================================================
-    async function openTracker(name, avatar, accent, avatarBg) {
-      currentUser = name;
-      currentAccent = accent;
-      const weekSelect = document.getElementById('week-select');
-      if (weekSelect) {
-        weekSelect.value = '1';
-      }
-      document.getElementById('tr-avatar').textContent = avatar;
-      document.getElementById('tr-avatar').style.background = avatarBg;
-      document.getElementById('tr-avatar').style.borderColor = accent.replace('var(', '').replace(')', '');
-      document.getElementById('tr-name').textContent = name.toUpperCase();
-      document.getElementById('tr-name').style.color = accent;
-
-      // Reset AI Scanner result when opening new user
-      document.getElementById('ai-result').style.display = 'none';
-      document.getElementById('ai-content').innerHTML = '';
-
-      buildTrackerDays();
-      showPage('tracker');
-      buildBodyStatInputs();
-      showSkeletonInTracker();
-
-      await fetchBodyStats();
-      displayQrCode(name);
-
-      const startTime = performance.now();
-      const week1Data = await fetchWeekFromSheets(currentUser, 1);
-      const endTime = performance.now();
-      console.log(`✅ Week 1 loaded dalam ${(endTime - startTime).toFixed(0)} ms`);
-      populateWeekData(1, week1Data);
-      hideSkeletonInTracker();
-      buildChart();
-      document.querySelectorAll('.nav-tab').forEach(t => t.classList.remove('active'));
-      fetchVideoUrls();
-      prefetchAllWeeksBatch(currentUser);
-    }
-
     function showPage(id) {
-      document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
-      document.getElementById('page-' + id).classList.add('active');
-      if (id === 'home') updateHomeStats();
+      document.querySelectorAll('.page').forEach(page => page.classList.toggle('active', page.id === 'page-' + id));
+      window.scrollTo(0, 0);
     }
 
-    // Inisialisasi
-    buildProgram();
-    updateHomeStats();
+    function storedWeek(w) {
+      return {
+        bb: getUserData('bb-w' + w),
+        waist: getUserData('waist-w' + w),
+        lifts: DAYS.flatMap((day, di) => day.exercises.map((_, ei) => ({
+          kg: getUserData(`lift-w${w}-${di}-${ei}-kg`),
+          rep: getUserData(`lift-w${w}-${di}-${ei}-rep`)
+        })))
+      };
+    }
 
-    let isWarmedUp = false;
-    async function warmUpAppsScript() {
-      if (isWarmedUp) return;
+    async function onWeekChange() {
+      const select = byId('week-select');
+      const week = Number(select.value);
+      const save = document.querySelector('.week-nav .save-btn');
+      select.disabled = save.disabled = true;
+      buildBodyStatInputs();
+      buildTrackerDays();
+      const fields = document.querySelectorAll('.input-num, #input-bb, #input-waist');
+      fields.forEach(input => input.disabled = true);
+      let data = storedWeek(week);
       try {
-        console.log('🔥 Warming up Apps Script...');
-        await fetchWeekFromSheets('Sinung', 1);
-        isWarmedUp = true;
-        console.log('✅ Apps Script warmed up!');
-      } catch (e) {
-        console.log('Warm up failed:', e);
+        if (!localProfile) data = await fetchWeekFromSheets(currentUser, week);
+      } catch {
+        showToast('Sheets tidak tersedia. Menampilkan data di perangkat ini.', 'warning');
+      } finally {
+        select.disabled = save.disabled = false;
+        fields.forEach(input => input.disabled = false);
+      }
+      populateWeekData(week, data);
+      renderSummary();
+      buildChart();
+    }
+
+    async function openTracker() {
+      currentUser = profile.id;
+      currentAccent = 'var(--blue)';
+      document.title = profile.name + ' • GymBro';
+      byId('initial').textContent = initials(profile.name);
+      byId('tr-name').textContent = profile.name;
+      byId('status').textContent = localProfile ? 'Member • Hanya di browser ini' : 'Member • Upper / Lower';
+      const now = new Date();
+      byId('date').textContent = now.toLocaleDateString('id-ID', {
+        weekday: 'long', day: 'numeric', month: 'short', year: 'numeric'
+      });
+      byId('schedule').textContent = 'Jadwal: ' + ['Istirahat', 'Upper A', 'Lower A', 'Istirahat', 'Upper B', 'Lower B', 'Kardio'][now.getDay()];
+      showPage('tracker');
+      byId('week-select').value = '1';
+      renderSummary();
+      if (localProfile) {
+        byId('nutrition').querySelectorAll('button, input, p').forEach(el => el.remove());
+        byId('nutrition').querySelector('h4').textContent = 'Nutrisi harian';
+        byId('qr-container').remove();
+      } else {
+        fetchBodyStats().then(() => displayQrCode(currentUser));
+      }
+      await onWeekChange();
+      fetchVideoUrls();
+      if (!localProfile) {
+        await prefetchAllWeeksBatch(currentUser);
+        renderSummary();
+        buildChart();
       }
     }
-    setTimeout(() => warmUpAppsScript(), 1000);
+
+    function updateNavigation() {
+      document.querySelectorAll('nav a').forEach(link => {
+        if (link.hash === (location.hash || '#overview')) link.setAttribute('aria-current', 'location');
+        else link.removeAttribute('aria-current');
+      });
+    }
+    window.addEventListener('hashchange', updateNavigation);
+    updateNavigation();
+    buildProgram();
+    if (profile) openTracker();
+    else renderMembers();
+    window.addEventListener('pageshow', event => {
+      if (event.persisted && !profile) location.reload();
+    });
   </script>
 </body>
 
